@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- (c) 2026 Tessera. All rights reserved. Preview build: no copying, modification or reverse engineering. See NOTICE.txt. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessera · bientôt disponible</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="tessera-favicon-32.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<main id="stage" class="loading">
+  <tessera-viewer id="viewer" src="defender.mpd" ldraw="ldraw"></tessera-viewer>
+
+  <div id="poster"><picture><source media="(orientation: portrait) and (max-width: 760px)" srcset="poster-portrait.jpg"><img src="poster.jpg" alt="Land Rover Defender en briques dans un décor désertique"></picture></div>
+  <div id="shade"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <header>
+    <a class="brand" href="#"><img src="logo.png" alt=""><b>Tessera</b></a>
+    <span class="cta">Bientôt disponible</span>
+  </header>
+
+  <section id="hero">
+    <p class="kicker">Briques · format LDraw · bureau et web</p>
+    <h1>Vos modèles,<br>mis en scène.</h1>
+    <p class="lead"><span class="long">Tessera Studio ouvre vos fichiers LDraw, les édite, les anime dans des décors, et en tire la notice de montage.</span><span class="short">Ouvrez, éditez et animez vos fichiers LDraw, et tirez-en la notice de montage.</span></p>
+  </section>
+  <a id="credits" href="credits.html">Crédits et marques</a>
+
+  <button id="enter" type="button">
+    <span class="disc">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="45"/><circle class="fill" id="progress" cx="50" cy="50" r="45"/></svg>
+      <span class="word" id="word">Explorer</span>
+    </span>
+    <span class="hint" id="hint">Préparation de la scène…</span>
+  </button>
+  <button id="enter-mute" type="button" aria-label="Explorer sans le son" title="Explorer sans le son">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l10-2v12.5"/><ellipse cx="6.5" cy="17.5" rx="2.5" ry="2.2"/><ellipse cx="16.5" cy="15.5" rx="2.5" ry="2.2"/><path class="slash" d="M3.5 3.5l17 17"/></svg>
+    <span>Sans le son</span>
+  </button>
+
+  <div id="tips">Glisser : tourner · Maj + glisser : déplacer · Molette : zoom · Échap : sortir</div>
+
+  <div id="dock" inert>
+    <div id="m-corner"></div>
+    <div id="m-sheet"><div id="m-decor"><b>Décor</b></div><div id="m-air"></div></div>
+    <nav id="m-bar">
+      <button type="button" id="b-decor" aria-pressed="false">Décor</button>
+      <button type="button" id="b-air" aria-pressed="false">Ambiance</button>
+    </nav>
+    <div id="stages" role="radiogroup" aria-label="Décor"></div>
+    <div id="air">
+      <span>Moment</span><div class="seg" id="a-time" role="radiogroup" aria-label="Moment"></div>
+      <span>Météo</span><div class="seg" id="a-weather" role="radiogroup" aria-label="Météo"></div>
+    </div>
+    <div class="bar">
+      <div id="quick"></div>
+      <div class="actions">
+        <button type="button" id="b-settings" aria-pressed="false">Réglages du décor <em id="count"></em></button>
+        <button type="button" id="b-explode" aria-pressed="false">Écarteler</button>
+        <button type="button" id="b-spin" aria-pressed="false">Rotation</button>
+        <button type="button" id="b-center">Recentrer</button>
+        <button type="button" id="b-sound" aria-pressed="true">Son</button>
+        <button type="button" id="b-full">Plein écran</button>
+        <button type="button" id="b-exit" class="ghost">Sortir</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="panel" inert>
+    <div class="head"><button type="button" id="p-close" aria-label="Fermer"></button><b id="p-title">Réglages</b><button type="button" id="p-reset">Réinitialiser</button></div>
+    <div id="p-tabs"></div>
+    <div id="p-body"></div>
+  </aside>
+</main>
+
+<script type="module" src="tessera-viewer.js"></script>
+<script type="module" src="site.js"></script>
+<script type="module" src="phone.js"></script>
+</body>
+</html>

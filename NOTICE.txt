@@ -1,0 +1,18 @@
+Tessera - preview website and viewer
+(c) 2026 Tessera. All rights reserved.
+
+This preview is published for demonstration only, until Tessera is released. Without written permission you
+may not copy, redistribute, modify, decompile, disassemble or reverse engineer the viewer (pkg/) or the code
+of this website, except where the law allows it.
+
+Not covered by this notice: the LDraw model and parts (defender.mpd, ldraw/) and the third-party open-source
+components built into the viewer, which keep their own licences (see THIRD-PARTY-NOTICES.txt).
+
+----
+
+Cet aperçu est publié à titre de démonstration, en attendant la sortie de Tessera. Sans autorisation écrite, il
+est interdit de copier, redistribuer, modifier, décompiler, désassembler ou soumettre à rétro-ingénierie le
+viewer (pkg/) ou le code de ce site, sauf là où la loi le permet.
+
+Ne sont pas couverts : le modèle et les pièces LDraw (defender.mpd, ldraw/) et les composants libres de tiers
+intégrés au viewer, qui gardent leurs licences (voir THIRD-PARTY-NOTICES.txt).
