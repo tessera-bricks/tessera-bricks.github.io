@@ -241,6 +241,11 @@ async function showStage(name) {
   if (name === 'desert') viewer.viewer.load_stage('desert', defenderStage);
   else await viewer.setStage(name);
   spec = JSON.parse(viewer.viewer.stage_json());
+  // dans tous les décors, aucun caillou ni élément posé n'entre dans le modèle
+  if (spec.ground) {
+    spec.ground.clear_under_model = true;
+    viewer.viewer.load_stage(name, JSON.stringify(spec));
+  }
   cancelAnimationFrame(fade);
   air = ambienceFor(spec, time, weather) ?? {};
   await applyOverrides();
