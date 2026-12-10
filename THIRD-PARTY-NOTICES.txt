@@ -1,4 +1,4 @@
-Third-party notices - Tessera web viewer (pkg/)
+Third-party notices - Tessera web viewer (assets/viewer/pkg/)
 
 The viewer is built from the open-source libraries below. Each keeps its own licence; where a library offers
 a choice of licences, any of them applies. It also contains the Rust standard library, (c) The Rust Project

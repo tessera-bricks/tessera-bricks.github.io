@@ -68,7 +68,7 @@ viewer.addEventListener('tessera-error', ({ detail }) => { hint.textContent = de
 async function boot() {
   await customElements.whenDefined('tessera-viewer');
   await viewer.whenReady();
-  defenderStage = await (await fetch('defender-stage.json')).text();
+  defenderStage = await (await fetch('assets/model/defender-stage.json')).text();
   await showStage('desert');
   base = await viewer.getCamera();
   const d = base.distance;
@@ -531,7 +531,7 @@ function buildControls() {
 $('p-reset').onclick = () => pickStage(current);
 
 $('stages').replaceChildren(...STAGES.map(([name, label]) => {
-  const b = Object.assign(document.createElement('button'), { type: 'button', innerHTML: `<img src="thumbs/${name}.jpg" alt="">${t(label)}` });
+  const b = Object.assign(document.createElement('button'), { type: 'button', innerHTML: `<img src="assets/img/thumbs/${name}.jpg" alt="">${t(label)}` });
   b.dataset.name = name;
   b.setAttribute('role', 'radio');
   b.setAttribute('aria-checked', name === current);

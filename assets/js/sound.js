@@ -5,8 +5,8 @@
 
 const q = new URLSearchParams(location.search);
 const FILES = {
-  immersion: `audio/enter-${q.get('immersion') ?? 'a'}.m4a`,
-  ambiance: `audio/ambiance-${q.get('ambiance') ?? 'a'}.m4a`,
+  immersion: `assets/audio/enter-${q.get('immersion') ?? 'a'}.m4a`,
+  ambiance: `assets/audio/ambiance-${q.get('ambiance') ?? 'a'}.m4a`,
 };
 const LEVEL = { immersion: 0.8, ambiance: 0.28 };
 

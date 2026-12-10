@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tessera · Crédits</title>
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="tessera-favicon-32.png">
+<link rel="icon" type="image/png" href="assets/img/tessera-favicon-32.png">
 <style>
   :root { color-scheme: dark; --bg: #101217; --card: #171b22; --line: #2a303c; --text: #f4f6fa; --muted: #98a1b0; --accent: #f28a1f; }
   * { box-sizing: border-box; }
@@ -37,7 +37,7 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><img src="logo.png" alt=""><span>Tessera</span></a>
+  <a class="brand" href="./"><img src="assets/img/logo.png" alt=""><span>Tessera</span></a>
   <a class="back" href="./">Retour</a>
 </header>
 <main>
@@ -53,7 +53,7 @@
       <h2>Licences</h2>
       <p>Les fichiers LDraw restent sous leurs propres licences :</p>
       <ul id="licences"></ul>
-      <p style="margin-top: 14px"><a href="ldraw/CAreadme.txt">Lire les conditions complètes</a></p>
+      <p style="margin-top: 14px"><a href="assets/model/ldraw/CAreadme.txt">Lire les conditions complètes</a></p>
     </section>
     <section class="wide">
       <h2>Les pièces</h2>
@@ -68,8 +68,8 @@
   <p><a href="NOTICE.txt">Conditions d’utilisation</a> · <a href="THIRD-PARTY-NOTICES.txt">Composants libres</a> · <a href="https://www.ldraw.org">ldraw.org</a></p>
 </footer>
 <script type="module">
-  import { t, translatePage } from './i18n.js';
-  import { CREDITS } from './credits-data.js';
+  import { t, translatePage } from './assets/js/i18n.js';
+  import { CREDITS } from './assets/js/credits-data.js';
   const $ = (id) => document.getElementById(id);
   const chips = (list, items) => list.replaceChildren(...items.map((text) => Object.assign(document.createElement('li'), { textContent: text })));
   translatePage();

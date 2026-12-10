@@ -6,20 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tessera · bientôt disponible</title>
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="tessera-favicon-32.png">
-<link rel="stylesheet" href="site.css">
+<link rel="icon" type="image/png" href="assets/img/tessera-favicon-32.png">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 
 <main id="stage" class="loading">
-  <tessera-viewer id="viewer" src="defender.mpd" ldraw="ldraw"></tessera-viewer>
+  <tessera-viewer id="viewer" src="assets/model/defender.mpd" ldraw="assets/model/ldraw"></tessera-viewer>
 
-  <div id="poster"><picture><source media="(orientation: portrait) and (max-width: 760px)" srcset="poster-portrait.jpg"><img src="poster.jpg" alt="Land Rover Defender en briques dans un décor désertique"></picture></div>
+  <div id="poster"><picture><source media="(orientation: portrait) and (max-width: 760px)" srcset="assets/img/poster-portrait.jpg"><img src="assets/img/poster.jpg" alt="Land Rover Defender en briques dans un décor désertique"></picture></div>
   <div id="shade"></div>
   <canvas id="rain" aria-hidden="true"></canvas>
 
   <header>
-    <a class="brand" href="#"><img src="logo.png" alt=""><b>Tessera</b></a>
+    <a class="brand" href="#"><img src="assets/img/logo.png" alt=""><b>Tessera</b></a>
     <span class="cta">Bientôt disponible</span>
   </header>
 
@@ -77,8 +77,8 @@
   </aside>
 </main>
 
-<script type="module" src="tessera-viewer.js"></script>
-<script type="module" src="site.js"></script>
-<script type="module" src="phone.js"></script>
+<script type="module" src="assets/viewer/tessera-viewer.js"></script>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/phone.js"></script>
 </body>
 </html>
