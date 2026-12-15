@@ -20,7 +20,7 @@ const places = new Map(MOVES.flatMap(([, ids]) => ids).map((id) => {
   return [id, mark];
 }));
 
-const label = $('b-settings').firstChild, tips = $('tips');
+const label = $('settings-label'), tips = $('tips');
 const desktop = { settings: label.textContent, tips: tips.textContent };
 
 function openSheet(name) {
@@ -39,8 +39,8 @@ function arrange() {
       else places.get(id).after($(id));
     }
   }
-  label.textContent = on ? `${t('Tous les réglages')} ` : desktop.settings;
-  tips.textContent = on ? t('1 doigt : tourner · 2 doigts : zoom') : desktop.tips;
+  label.textContent = on ? t('phone.all-settings') : desktop.settings;
+  tips.textContent = on ? t('phone.tips') : desktop.tips;
 }
 
 for (const name of ['decor', 'air']) $(`b-${name}`).onclick = () => openSheet(stage.dataset.sheet === name ? '' : name);

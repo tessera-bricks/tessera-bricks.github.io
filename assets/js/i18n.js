@@ -1,241 +1,49 @@
 /*! (c) 2026 Tessera. All rights reserved. Preview build: no copying, modification or reverse engineering. See NOTICE.txt. */
 // French for French-speaking browsers, English for the others. `?lang=fr|en` forces one.
-// The page is written in French: this translates its texts, attributes included.
-const asked = new URLSearchParams(location.search).get('lang') ?? navigator.languages?.[0] ?? navigator.language ?? 'en';
+//
+// The pages are written in French. Every text to translate carries a key:
+//   <h2 data-i18n="big.five-million-triangles">Cinq millions<br>de triangles.</h2>   the whole content
+//   <img data-i18n-alt="settings.the-defender-in-the" alt="…">                       an attribute
+// (`data-i18n-alt`, `data-i18n-aria-label` and `data-i18n-title`). The English lives in strings.js,
+// under the same key, markup included. In French nothing is touched.
+// A text written by a script is asked for with `t('key', value)`; its French is in strings.js too.
+// `?i18n=check` outlines in red what lacks an English text, and says so in the console.
+import { EN, FR } from './strings.js';
+
+const params = new URLSearchParams(location.search);
+const asked = params.get('lang') ?? navigator.languages?.[0] ?? navigator.language ?? 'en';
 export const lang = asked.toLowerCase().startsWith('fr') ? 'fr' : 'en';
 
-const EN = {
-  'Tessera · bientôt disponible': 'Tessera · coming soon',
-  'Tessera · Crédits': 'Tessera · Credits',
-  'Bientôt disponible': 'Coming soon',
-  'Briques · format LDraw · bureau et web': 'Bricks · LDraw format · desktop and web',
-  'Vos modèles,': 'Your models,',
-  'mis en scène.': 'on stage.',
-  'Tessera Studio ouvre vos fichiers LDraw, les édite, les anime dans des décors, et en tire la notice de montage.': 'Tessera Studio opens your LDraw files, edits them, animates them in settings, and makes their building instructions.',
-  'Land Rover Defender en briques dans un décor désertique': 'A Land Rover Defender made of bricks in a desert setting',
-  'Crédits et marques': 'Credits and trademarks',
-  'Explorer': 'Explore',
-  'Préparation de la scène…': 'Preparing the scene…',
-  'Préparation de la scène… {0} pièces de bibliothèque': 'Preparing the scene… {0} library parts',
-  'Le modèle est prêt, en 3D temps réel': 'The model is ready, in real-time 3D',
-  'Un instant, on entre dès que c’est prêt…': 'One moment, we go in as soon as it is ready…',
-  'Explorer sans le son': 'Explore without sound',
-  'Sans le son': 'No sound',
-  'Glisser : tourner · Maj + glisser : déplacer · Molette : zoom · Échap : sortir': 'Drag: turn · Shift + drag: move · Wheel: zoom · Esc: leave',
-  'Décor': 'Setting', 'Moment': 'Time', 'Météo': 'Weather',
-  'Journée': 'Daytime', 'Coucher de soleil': 'Sunset', 'Clair': 'Clear', 'Voilé': 'Hazy', 'Couvert': 'Overcast', 'Orage': 'Storm',
-  'Réglages du décor': 'Setting controls', 'Réglages': 'Controls', 'Réinitialiser': 'Reset',
-  'Écarteler': 'Explode', 'Rassembler': 'Assemble', 'Rotation': 'Rotate', 'Recentrer': 'Recentre', 'Son': 'Sound',
-  'Plein écran': 'Full screen', 'Quitter le plein écran': 'Leave full screen', 'Sortir': 'Leave',
-  'Désert': 'Desert', 'Vallée': 'Valley', 'Jungle': 'Jungle', 'Marécage': 'Swamp', 'Toundra': 'Tundra',
-  'Désert arctique': 'Arctic desert', 'Océan tropical': 'Tropical ocean', 'Océan arctique': 'Arctic ocean',
-  'Studio photo': 'Photo studio', 'Salle sombre': 'Dark room', 'Plateau': 'Turntable',
-  'Ciel': 'Sky', 'Sol': 'Ground', 'Structure': 'Structure', 'Rendu': 'Render', 'Général': 'General',
-  'Ouvrez, éditez et animez vos fichiers LDraw, et tirez-en la notice de montage.': 'Open, edit and animate your LDraw files, and make their building instructions.',
-  'Ambiance': 'Mood', 'Tous les réglages': 'All controls', 'Fermer': 'Close',
-  '1 doigt : tourner · 2 doigts : zoom': 'One finger: turn · two fingers: zoom',
-  'Soleil': 'Sun', 'Hauteur du soleil': 'Sun height', 'Montagnes': 'Mountains', 'Relief': 'Relief',
-  'Avancé ({0})': 'Advanced ({0})', 'Ce décor n’a pas de réglage propre.': 'This setting has no control of its own.',
-  // the page under the stage
-  'Fonctions': 'Features',
-  'Décors': 'Settings',
-  'Intégrer': 'Embed',
-  'modes sur un même modèle': 'modes on one model',
-  'décors prêts à l’emploi': 'ready-made settings',
-  'lus directement': 'read directly',
-  'exportés en un clic': 'exported in one click',
-  'Un décor n’est pas': 'A setting is not',
-  'un fond d’écran.': 'a wallpaper.',
-  'Chaque décor est une scène 3D complète : ciel, soleil, relief, eau, végétation, lumières. Et chacun a ses propres réglages, tous animables dans la timeline.': 'Each setting is a complete 3D scene: sky, sun, terrain, water, vegetation, lights. Each has its own controls, all of which can be animated in the timeline.',
-  '11 décors · 49 réglages rien que pour le Désert': '11 settings · 49 controls for the Desert alone',
-  'Le Defender dans le désert': 'The Defender in the desert',
-  'Le même décor, quelques curseurs plus loin': 'The same setting, a few sliders later',
-  'Onze mondes de départ': 'Eleven worlds to start from',
-  'Le désert': 'The desert',
-  'réglages de départ': 'starting values',
-  'Fin de journée': 'End of day',
-  'soleil bas': 'low sun',
-  'Cirque rocheux': 'Rocky cirque',
-  'relief circulaire': 'circular terrain',
-  'Plaine ouverte': 'Open plain',
-  'relief et cascades masqués': 'mountains and falls hidden',
-  'Grande cascade': 'Great waterfall',
-  'sentier masqué': 'path hidden',
-  'Un seul modèle, trois façons de travailler': 'One model, three ways to work',
-  'Viewer, Éditer et Notice partagent le même projet et la même vue 3D.': 'Viewer, Edit and Instructions share the same project and the same 3D view.',
-  'Tournez autour,': 'Turn it around,',
-  'démontez, éclairez.': 'take it apart, light it.',
-  'Étapes de montage, groupes, filtres, arêtes et lignes conditionnelles. Le décor, le ciel et le soleil se règlent à côté du modèle.': 'Build steps, groups, filters, edges and conditional lines. Setting, sky and sun are adjusted next to the model.',
-  'Caméras de prise de vue': 'Shooting cameras',
-  'Vue partagée et rendu stéréo': 'Split view and stereo rendering',
-  'Captures d’image haute définition': 'High-definition screenshots',
-  'Le mode Viewer de Tessera Studio': 'The Viewer mode of Tessera Studio',
-  '02 · Éditer': '02 · Edit',
-  'Construisez brique': 'Build brick',
-  'par brique.': 'by brick.',
-  'Recherche dans toute la bibliothèque LDraw, glisser, tourner, dupliquer, avec aimantation et détection des superpositions.': 'Search the whole LDraw library, drag, rotate and duplicate, with snapping and overlap detection.',
-  'Pose au repos sur les pièces dessous': 'Parts settle on what is below',
-  'Annuler / rétablir, étapes de montage': 'Undo / redo, build steps',
-  'Éditeur de pièces .dat intégré': 'Built-in .dat part editor',
-  'Un vaisseau en briques en cours d’édition': 'A brick spaceship being edited',
-  'Animer': 'Animate',
-  'Du modèle au plan de cinéma.': 'From model to film shot.',
-  'Une timeline à keyframes dans le Viewer : caméras, coupes, profondeur de champ, assemblage animé, décor animé. Vidéo MP4 sur le bureau.': 'A keyframe timeline in the Viewer: cameras, cuts, depth of field, animated assembly, animated setting. MP4 video on desktop.',
-  'La timeline de Tessera Studio': 'The Tessera Studio timeline',
-  '03 · Notice': '03 · Instructions',
-  'La notice de montage,': 'Building instructions,',
-  'générée pour vous.': 'made for you.',
-  'Pages, chapitres et listes de pièces tirés des étapes du modèle. Ajustez la vue d’une étape, choisissez la page de garde, exportez en PDF.': 'Pages, chapters and part lists drawn from the model’s steps. Adjust the view of a step, choose the cover, export to PDF.',
-  'étapes': 'steps',
-  'chapitres': 'chapters',
-  'pièces': 'parts',
-  'Exemple : set 42110, calculé à partir du fichier LDraw.': 'Example: set 42110, computed from the LDraw file.',
-  'Grands modèles': 'Large models', 'Cinq millions': 'Five million', 'de triangles.': 'triangles.', 'triangles': 'triangles', 'sous-ensembles': 'sub-assemblies',
-  'Le même modèle, au même cadrage : son rendu, puis chaque triangle d’une couleur. Glissez pour comparer.': 'The same model, same framing: its render, then every triangle in its own colour. Drag to compare.',
-  'Une grande basilique en briques': 'A large brick basilica', 'La même basilique, une couleur par triangle': 'The same basilica, one colour per triangle', 'Comparer le rendu et les facettes': 'Compare the render and the facets',
-  'Votre modèle dans': 'Your model in',
-  'votre page web.': 'your web page.',
-  'Le viewer seul, sans l’éditeur : une balise HTML et une API JavaScript.': 'The viewer alone, without the editor: one HTML tag and a JavaScript API.',
-  'Le Defender dans la salle sombre': 'The Defender in the dark room',
-  'Ouvrez votre premier modèle.': 'Open your first model.',
-  'Dans le navigateur, ou avec l’application de bureau. Bientôt disponible.': 'In the browser, or with the desktop application. Coming soon.',
-  'Explorer la scène': 'Explore the scene',
-  'ateliers : pièce, modèle, scène, notice': 'workshops: part, model, scene, instructions',
-  'en sortie': 'as output',
-  'Mise en scène': 'Staging',
-  'Notice': 'Instructions',
-  'Pièces': 'Parts',
-  'Modèles': 'Models',
-  'Revue': 'Review',
-  'Images et vidéos': 'Images and video',
-  'IA Ready': 'AI Ready', 'IA': 'AI', 'Ready': 'Ready',
-  '07 · Ligne de commande': '07 · Command line', 'Tout un dossier,': 'A whole folder,', 'en une commande.': 'in one command.',
-  'Sur ordinateur, les modèles se traitent sans ouvrir de fenêtre : à mettre dans vos scripts.': 'On desktop, models are processed without opening a window: ready for your scripts.',
-  'Une image': 'A picture', 'À la taille voulue, sans ouvrir de fenêtre.': 'At any size, without opening a window.',
-  'Une vidéo': 'A video', 'Les plans et l’animation d’une scène, rendus en MP4.': 'The shots and animation of a scene, rendered to MP4.',
-  'Les notices': 'The instructions', 'Un PDF par modèle, pour tout un dossier.': 'One PDF per model, for a whole folder.',
-  'Le contrôle qualité': 'The quality check', 'Le rapport en texte, JSON ou CSV.': 'The report as text, JSON or CSV.',
-  'La liste des pièces': 'The parts list', 'Références, couleurs et quantités.': 'References, colours and quantities.',
-  'L’export 3D': '3D export', 'Le modèle en glTF binaire ou en OBJ.': 'The model as binary glTF or OBJ.',
-  '08 · IA Ready': '08 · AI Ready', 'Demandez': 'Ask', 'à votre IA.': 'your AI.', '09 · macOS': '09 · macOS',
-  'Sur ordinateur, votre IA travaille dans le studio, avec vous : elle règle le décor, place les caméras, anime, retouche le modèle, puis regarde le résultat.': 'On desktop, your AI works in the studio with you: it sets up the scenery, places the cameras, animates, edits the model, then looks at the result.',
-  'Contrôle qualité — 42110-1.mpd': 'Quality check — 42110-1.mpd',
-  'Étape vide  (rearaxle.ldr · l. 78) [fix]\ninfo Position hors grille  4519.dat  Δ0.35 LDU [fix]\ninfo Position hors grille  3713.dat  Δ0.35 LDU [fix]\ninfo Pièce isolée  6628.dat  Δ3.25 LDU\n…': 'Empty step  (rearaxle.ldr · l. 78) [fix]\ninfo Off-grid position  4519.dat  Δ0.35 LDU [fix]\ninfo Off-grid position  3713.dat  Δ0.35 LDU [fix]\ninfo Isolated part  6628.dat  Δ3.25 LDU\n…',
-  'Recolore en noir et orange.': 'Recolor in black and orange.', 'Fais-moi un spot publicitaire voiture.': 'Make me a car commercial.',
-  'Le Defender repeint en noir et orange': 'The Defender repainted black and orange', 'Le modèle repeint par l’IA.': 'The model repainted by the AI.',
-  'Lire la vidéo (YouTube)': 'Play the video (YouTube)', 'Les plans réalisés par l’IA, à voir sur': 'The shots made by the AI, to watch on',
-   
-  'Fonctionnalités': 'Features',
-  'De la première arête au film fini': 'From the first edge to the finished film',
-  'Dessiner une pièce, concevoir un modèle, le contrôler, le mettre en scène et en tirer la notice : tout se fait sur les mêmes fichiers LDraw.': 'Draw a part, design a model, check it, stage it and make its instructions: all on the same LDraw files.',
-  '01 · Pièces': '01 · Parts',
-  'Dessinez une pièce,': 'Draw a part,',
-  'puis relisez-la.': 'then review it.',
-  'Un éditeur de pièces': 'A complete',
-  'complet, avec la vue 3D et le texte LDraw côte à côte.': 'part editor, with the 3D view and the LDraw text side by side.',
-  'Sommets, arêtes, triangles, quads, lignes conditionnelles et sous-fichiers': 'Vertices, edges, triangles, quads, conditional lines and sub-files',
-  'Déplacer, tourner, mettre à l’échelle, miroir, avec aimantation sur la grille': 'Move, rotate, scale, mirror, with grid snapping',
-  'Extrusion, rectification et fusion de quads, symétrie': 'Extrude, rectify and merge quads, symmetrize',
-  'Image de référence par vue, encombrement en tenons et en plaques': 'A reference picture per view, size in studs and plates',
-  'Vues pleine, fil de fer, BFC et facettes': 'Solid, wireframe, BFC and facet views',
-  'Vérifications en continu : faces dégénérées ou gauches, jonctions en T, doublons, recouvrements, en-tête': 'Continuous checks: degenerate or twisted faces, T-junctions, duplicates, overlaps, header',
-  'L’éditeur de pièce de Tessera Studio': 'The Tessera Studio part editor',
-  '02 · Modèles': '02 · Models',
-  'Concevez brique': 'Design brick',
-  'Toute la bibliothèque LDraw sous la main, et des pièces qui s’accrochent comme les vraies.': 'The whole LDraw library at hand, and parts that click like the real ones.',
-  'Recherche de pièces, favoris, couleurs': 'Part search, favourites, colours',
-  'Aimantation aux tenons, pose sur les pièces dessous, superpositions empêchées': 'Stud snapping, parts settle on what is below, overlaps prevented',
-  'Arbre du modèle, sous-modèles et étapes de montage': 'Model tree, sub-models and build steps',
-  'Construire avec votre stock de pièces (liste CSV)': 'Build with your own stock of parts (CSV list)',
-  'Annuler et rétablir, tutoriels intégrés': 'Undo and redo, built-in tutorials',
-  'L’éditeur de modèle avec un X-wing en briques': 'The model editor with a brick X-wing',
-  '03 · Revue': '03 · Review',
-  'Contrôlez avant': 'Check before',
-  'de partager.': 'you share.',
-  'Le contrôle qualité relit le modèle, explique chaque problème et corrige en un clic ceux qui peuvent l’être.': 'The quality check reads the model again, explains each problem and fixes in one click those that can be.',
-  'Pièces qui se chevauchent, isolées, mal emboîtées ou hors grille': 'Overlapping, isolated, badly seated or off-grid parts',
-  'Axes et pins décalés, tournés ou dans le mauvais trou': 'Axles and pins offset, turned or in the wrong hole',
-  'Références introuvables, couleurs inconnues ou jamais produites': 'Missing references, unknown or never produced colours',
-  'Étapes vides, en-têtes incomplets, pièces non officielles': 'Empty steps, incomplete headers, unofficial parts',
-  'Rapport en JSON, CSV ou texte, liste des pièces (BOM)': 'Report as JSON, CSV or text, bill of materials',
-  '04 · Mise en scène': '04 · Staging',
-  'Plusieurs caméras,': 'Several cameras,',
-  'une seule image.': 'one picture.',
-  'Placez des caméras de prise de vue, puis assemblez-les en compositions multi-vues.': 'Place shooting cameras, then assemble them into multi-view compositions.',
-  'Diagonale, côte à côte, empilées, bandes, incrustation, grille': 'Diagonal, side by side, stacked, slices, picture in picture, grid',
-  'Formes, masques, bordures et calques, tous animables': 'Shapes, masks, borders and layers, all animatable',
-  'Coupes et transitions : fondu, volet, iris, poussée': 'Cuts and transitions: fade, wipe, iris, push',
-  'Caméras visant un point d’intérêt, une pièce ou le soleil': 'Cameras aiming at a point of interest, a part or the sun',
-  'Profondeur de champ, écran partagé, stéréo': 'Depth of field, split screen, stereo',
-  'Une composition en diagonale de deux caméras': 'A diagonal composition of two cameras',
-  'Animation': 'Animation',
-  'Une timeline à images clés : caméras, coupes, assemblage et éclaté du modèle, décor, lumières et compositions. Les formules animent ce que les clés ne font pas.': 'A keyframe timeline: cameras, cuts, assembly and exploded view, setting, lights and compositions. Formulas animate what keys do not.',
-  '05 · Images et vidéos': '05 · Images and video',
-  'Un rendu photoréaliste,': 'Photorealistic rendering,',
-  'à la taille voulue.': 'at any size.',
-  'Ombres, reflets, ciels et lumières du décor, profondeur de champ. Une prise de vue, toutes les caméras d’un coup, une planche multi-angle ou une vidéo MP4.': 'Shadows, reflections, the setting’s skies and lights, depth of field. One shot, every camera at once, a multi-angle sheet or an MP4 video.',
-  'Le Defender rendu dans la salle sombre': 'The Defender rendered in the dark room',
-  'Le même modèle en anaglyphe': 'The same model as an anaglyph',
-  'Planche multi-angle': 'Multi-angle sheet',
-  'Stéréo côte à côte, croisée ou anaglyphe': 'Side-by-side, cross-eyed or anaglyph stereo',
-  'Modèle 3D en .glb et .obj': '3D model as .glb and .obj',
-  '06 · Notice': '06 · Instructions',
-  'Une notice à votre façon.': 'Instructions your way.',
-  'Tirée des étapes du modèle, puis réglée page par page.': 'Drawn from the model’s steps, then adjusted page by page.',
-  'Chaque vue : tourner l’image, pour une étape, les suivantes ou tout le chapitre': 'Each view: turn the picture, for one step, the following ones or the whole chapter',
-  'Contour des nouvelles pièces, flèches, pointillés, multiplicateurs, estompage de l’existant': 'Outline on new parts, arrows, dashed lines, multipliers, faded previous parts',
-  'Sous-assemblages, chapitres à couper ou à joindre, pages d’ouverture': 'Sub-assemblies, chapters to split or join, opener pages',
-  'Page de garde classique ou plein cadre, avec ou sans décor': 'Classic or full-bleed cover, with or without a setting',
-  'Liste des pièces en grille ou en tableau, barres à l’échelle 1:1': 'Parts list as a grid or a table, 1:1 scale bars',
-  'Portrait ou paysage, export PDF ou PNG des pages choisies': 'Portrait or landscape, PDF or PNG export of the chosen pages',
-  
-  'Scène : décor, réglages, caméras, images clés, coupes': 'Scene: setting, controls, cameras, keyframes, cuts',
-  'Modèle : chercher, poser, déplacer, colorier, organiser les étapes': 'Model: search, place, move, colour, organise steps',
-  'Retour : captures, planches et séquences d’images': 'Feedback: captures, contact sheets and image sequences',
-  'Local seulement, protégé par un jeton, lecture et écriture limitées aux dossiers que vous choisissez': 'Local only, protected by a token, reading and writing limited to the folders you choose',
-  'Chez lui': 'At home',
-  'dans le Finder.': 'in the Finder.',
-  'L’application macOS s’intègre aux fichiers que vous manipulez.': 'The macOS application fits in with the files you handle.',
-  'Coup d’œil (barre d’espace) sur un': 'Quick Look (space bar) on a',
-  'ou un': 'or a',
-  ': image, pièces, étapes, caméras, animation': ': picture, parts, steps, cameras, animation',
-  'Double-clic pour ouvrir un modèle ou une composition': 'Double-click to open a model or a composition',
-  'Icônes de documents et vignettes': 'Document icons and thumbnails',
-  'L’archive': 'The',
-  'réunit modèle, décor, caméras, animation et notice en un seul fichier': 'archive holds model, setting, cameras, animation and instructions in one file',
-  'Coup d’œil du Finder sur une composition Tessera': 'Finder Quick Look on a Tessera composition',
-  'Revue visuelle : étapes pas à pas, groupes, filtres, arêtes et lignes conditionnelles': 'Visual review: steps one by one, groups, filters, edges and conditional lines',
-  // credits page
-  'Les modèles des images': 'The models in the pictures', 'Vaisseau X-wing': 'X-wing starfighter', 'Navette Discovery': 'Discovery shuttle', 'Modèle Defender d’origine': 'Original Defender model',
-  'Retour': 'Back', 'Crédits': 'Credits',
-  'Ce que vous voyez a été construit par la communauté LDraw. Merci.': 'What you see was built by the LDraw community. Thank you.',
-  'Le modèle': 'The model', 'Les pièces': 'The parts', 'Licences': 'Licences',
-  'Modélisé par': 'Modelled by', '{0} fichiers de la bibliothèque': '{0} library files', '{0} auteurs': '{0} authors',
-  'Les fichiers LDraw restent sous leurs propres licences :': 'The LDraw files stay under their own licences:',
-  'Lire les conditions complètes': 'Read the full terms',
-  'Conditions d’utilisation': 'Terms of use',
-  'Composants libres': 'Open-source components',
-  '© 2026 Tessera. Tous droits réservés. La rétro-ingénierie de cet aperçu n’est pas autorisée.': '© 2026 Tessera. All rights reserved. Reverse engineering this preview is not permitted.',
-  'LEGO® est une marque du groupe LEGO, qui ne parraine, n’autorise ni n’approuve ce projet.': 'LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this project.',
-  'LDraw™ est une marque détenue et concédée par la succession Jessiman.': 'LDraw™ is a trademark owned and licensed by the Jessiman Estate.',
-  'Land Rover et Defender sont des marques de leurs propriétaires.': 'Land Rover and Defender are trademarks of their owners.',
-};
+const reported = new Set();
+function missing(key, element) {
+  if (!reported.has(key)) { reported.add(key); console.warn(`i18n: no English text for "${key}"`); }
+  if (element && params.has('i18n')) element.style.outline = '2px dashed red';
+}
 
-/** The text in the page's language; `{0}` is replaced by `value`. */
-export const t = (text, value) => (lang === 'fr' ? text : EN[text] ?? text).replace('{0}', value);
+/** The text of `key` in the page's language; `{0}` is replaced by `value`. */
+export function t(key, value) {
+  const text = (lang === 'fr' ? FR : EN)[key];
+  if (text === undefined) { missing(key); return key; }
+  return text.replace('{0}', value);
+}
 
-export function translatePage(root = document.body) {
+const ATTRIBUTES = ['alt', 'aria-label', 'title'];
+
+export function translatePage(root = document) {
   document.documentElement.lang = lang;
-  if (lang === 'fr') return;
-  document.title = t(document.title);
-  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  for (let node = walk.nextNode(); node; node = walk.nextNode()) {
-    const text = node.textContent.trim();
-    if (EN[text]) node.textContent = node.textContent.replace(text, EN[text]);
+  const check = params.has('i18n');
+  if (lang === 'fr' && !check) return;
+  for (const e of root.querySelectorAll('[data-i18n]')) {
+    const text = EN[e.dataset.i18n];
+    if (text === undefined) { missing(e.dataset.i18n, e); continue; }
+    if (lang === 'fr') continue;
+    if (e.localName === 'title') e.textContent = text; else e.innerHTML = text;
   }
-  for (const attribute of ['aria-label', 'title', 'alt']) {
-    for (const e of root.querySelectorAll(`[${attribute}]`)) {
-      if (EN[e.getAttribute(attribute)]) e.setAttribute(attribute, EN[e.getAttribute(attribute)]);
+  for (const attribute of ATTRIBUTES) {
+    for (const e of root.querySelectorAll(`[data-i18n-${attribute}]`)) {
+      const key = e.getAttribute(`data-i18n-${attribute}`), text = EN[key];
+      if (text === undefined) { missing(key, e); continue; }
+      if (lang !== 'fr') e.setAttribute(attribute, text);
     }
   }
 }

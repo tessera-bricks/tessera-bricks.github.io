@@ -13,14 +13,14 @@ const stage = $('stage'), viewer = $('viewer'), enter = $('enter'), hint = $('hi
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const STAGES = [
-  ['desert', 'Désert'], ['vallee-montagneuse', 'Vallée'], ['jungle', 'Jungle'], ['marecage', 'Marécage'],
-  ['desert-toundra', 'Toundra'], ['desert-arctic', 'Désert arctique'], ['ocean-tropical', 'Océan tropical'],
-  ['ocean-arctic', 'Océan arctique'], ['studio', 'Studio photo'], ['showroom', 'Salle sombre'],
-  ['plateau', 'Plateau'],
+  ['desert', 'stage.desert'], ['vallee-montagneuse', 'stage.valley'], ['jungle', 'stage.jungle'], ['marecage', 'stage.swamp'],
+  ['desert-toundra', 'stage.tundra'], ['desert-arctic', 'stage.arctic-desert'], ['ocean-tropical', 'stage.tropical-ocean'],
+  ['ocean-arctic', 'stage.arctic-ocean'], ['studio', 'stage.photo-studio'], ['showroom', 'stage.dark-room'],
+  ['plateau', 'stage.turntable'],
 ];
-const TABS = { sky: 'Ciel', ground: 'Sol', structure: 'Structure', render: 'Rendu' };
+const TABS = { sky: 'tab.sky', ground: 'tab.ground', structure: 'tab.structure', render: 'tab.render' };
 // Réglages mis dans la barre du bas quand le décor les a.
-const QUICK = [['sun_az', 'Soleil'], ['sun_el', 'Hauteur du soleil'], ['relief_on', 'Montagnes'], ['relief_height', 'Relief']];
+const QUICK = [['sun_az', 'quick.sun_az'], ['sun_el', 'quick.sun_el'], ['relief_on', 'quick.relief_on'], ['relief_height', 'quick.relief_height']];
 
 // Cadrage : mêmes valeurs pour l'image d'accueil et pour le viewer.
 const q = new URLSearchParams(location.search);
@@ -61,7 +61,7 @@ viewer.addEventListener('tessera-progress', ({ detail }) => {
   // le total n'est pas connu d'avance : l'anneau avance vers la fin sans l'atteindre
   const p = detail.phase === 'wasm' ? 0.06 : detail.phase === 'library' ? 0.1 + 0.85 * (1 - Math.exp(-files / 260)) : 0.1;
   $('progress').style.strokeDashoffset = 282.7 * (1 - p);
-  if (files) hint.textContent = t('Préparation de la scène… {0} pièces de bibliothèque', files);
+  if (files) hint.textContent = t('hint.loading', files);
 });
 viewer.addEventListener('tessera-error', ({ detail }) => { hint.textContent = detail.message; });
 
@@ -80,9 +80,9 @@ async function boot() {
   ready = true;
   stage.classList.remove('loading');
   $('progress').style.strokeDashoffset = 0;
-  hint.textContent = t('Le modèle est prêt, en 3D temps réel');
+  hint.textContent = t('hint.ready');
   if (q.has('poster')) { document.querySelectorAll('#poster, #shade, header, #hero, #enter, #enter-mute, #credits').forEach((e) => (e.style.display = 'none')); }
-  document.title = t('Tessera · bientôt disponible');
+  document.title = t('page.title');
   if (wantsIn) goInside();
 }
 
@@ -199,7 +199,7 @@ function comeIn(withSound) {
   // au doigt, le passage en plein écran fait clignoter la page : le bouton reste là pour qui le veut
   if (!matchMedia('(pointer: coarse)').matches) fullscreenAfterFade();
   if (ready) goInside();
-  else { wantsIn = true; hint.textContent = t('Un instant, on entre dès que c’est prêt…'); }
+  else { wantsIn = true; hint.textContent = t('hint.entering'); }
 }
 $('enter-mute').onclick = () => comeIn(false);
 enter.addEventListener('click', () => comeIn(true));
@@ -221,7 +221,7 @@ const wake = () => {
 };
 addEventListener('pointermove', wake);
 document.addEventListener('fullscreenchange', () => {
-  $('b-full').textContent = t(document.fullscreenElement ? 'Quitter le plein écran' : 'Plein écran');
+  $('b-full').textContent = t(document.fullscreenElement ? 'dock.full-screen.exit' : 'dock.full-screen');
   wake();
 });
 
@@ -387,7 +387,7 @@ async function explode(on) {
   if (on === exploded) return;
   exploded = on;
   $('b-explode').setAttribute('aria-pressed', on);
-  $('b-explode').textContent = t(on ? 'Rassembler' : 'Écarteler');
+  $('b-explode').textContent = t(on ? 'dock.explode.gather' : 'dock.explode');
   clearTimeout(burstTimer);
   // repartir de là où en sont les pièces si l'on reclique en cours de route
   let from = progress;
@@ -499,20 +499,20 @@ function buildControls() {
     } else wrap.append(t(label), slider(p));
     quick.append(wrap);
   }
-  if (!quick.children.length) quick.textContent = params.length ? '' : t('Ce décor n’a pas de réglage propre.');
+  if (!quick.children.length) quick.textContent = params.length ? '' : t('panel.none');
 
   const tabOf = (p) => p.tab ?? 'ground';
   const tabs = [...new Set(params.map(tabOf))];
   if (!tabs.includes(tab)) tab = tabs[0] ?? null;
   $('p-tabs').replaceChildren(...tabs.map((key) => {
-    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: t(TABS[key] ?? key) });
+    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: TABS[key] ? t(TABS[key]) : key });
     b.setAttribute('aria-selected', key === tab);
     b.onclick = () => { tab = key; buildControls(); };
     return b;
   }));
   const groups = new Map();
   for (const p of params.filter((x) => tabOf(x) === tab)) {
-    const g = p.group ?? t('Général');
+    const g = p.group ?? t('panel.general');
     if (!groups.has(g)) groups.set(g, []);
     groups.get(g).push(p);
   }
@@ -522,12 +522,12 @@ function buildControls() {
     const advanced = list.filter((p) => p.advanced);
     if (advanced.length) {
       const d = document.createElement('details');
-      d.append(Object.assign(document.createElement('summary'), { textContent: t('Avancé ({0})', advanced.length) }), ...advanced.map(control));
+      d.append(Object.assign(document.createElement('summary'), { textContent: t('panel.advanced', advanced.length) }), ...advanced.map(control));
       out.push(d);
     }
     return out;
   }));
-  $('p-title').textContent = t(STAGES.find(([n]) => n === current)?.[1] ?? 'Réglages');
+  $('p-title').textContent = t(STAGES.find(([n]) => n === current)?.[1] ?? 'panel.controls');
 }
 $('p-reset').onclick = () => pickStage(current);
 

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tessera · bientôt disponible</title>
+<title data-i18n="page.title">Tessera · bientôt disponible</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img/tessera-favicon-32.png">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -15,65 +15,65 @@
 <main id="stage" class="loading">
   <tessera-viewer id="viewer" src="assets/model/defender.mpd" ldraw="assets/model/ldraw"></tessera-viewer>
 
-  <div id="poster"><picture><source media="(orientation: portrait) and (max-width: 760px)" srcset="assets/img/poster-portrait.jpg"><img src="assets/img/poster.jpg" alt="Land Rover Defender en briques dans un décor désertique"></picture></div>
+  <div id="poster"><picture><source media="(orientation: portrait) and (max-width: 760px)" srcset="assets/img/poster-portrait.jpg"><img src="assets/img/poster.jpg" alt="Land Rover Defender en briques dans un décor désertique" data-i18n-alt="poster.a-land-rover-defender"></picture></div>
   <div id="shade"></div>
   <canvas id="rain" aria-hidden="true"></canvas>
 
   <header>
     <a class="brand" href="#"><img src="assets/img/logo.png" alt=""><b>Tessera</b></a>
-    <nav><a href="#features">Fonctions</a><a href="#staging">Mise en scène</a><a href="#instructions">Notice</a><a href="#embed">Intégrer</a></nav>
-    <span class="cta">Bientôt disponible</span>
+    <nav><a href="#features" data-i18n="nav.features">Fonctions</a><a href="#staging" data-i18n="nav.staging">Mise en scène</a><a href="#instructions" data-i18n="nav.instructions">Notice</a><a href="#embed" data-i18n="nav.embed">Intégrer</a></nav>
+    <span class="cta" data-i18n="header.coming-soon">Bientôt disponible</span>
   </header>
 
   <section id="hero">
-    <p class="kicker">Briques · format LDraw · bureau et web</p>
-    <h1>Vos modèles,<br>mis en scène.</h1>
-    <p class="lead"><span class="long">Tessera Studio ouvre vos fichiers LDraw, les édite, les anime dans des décors, et en tire la notice de montage.</span><span class="short">Ouvrez, éditez et animez vos fichiers LDraw, et tirez-en la notice de montage.</span></p>
+    <p class="kicker" data-i18n="hero.bricks-ldraw-format-desktop">Briques · format LDraw · bureau et web</p>
+    <h1 data-i18n="hero.your-models-on-stage">Vos modèles,<br>mis en scène.</h1>
+    <p class="lead"><span class="long" data-i18n="hero.tessera-studio-opens-your">Tessera Studio ouvre vos fichiers LDraw, les édite, les anime dans des décors, et en tire la notice de montage.</span><span class="short" data-i18n="hero.open-edit-and-animate">Ouvrez, éditez et animez vos fichiers LDraw, et tirez-en la notice de montage.</span></p>
   </section>
-  <a id="credits" href="credits.html">Crédits et marques</a>
+  <a id="credits" href="credits.html" data-i18n="stage.credits-and-trademarks">Crédits et marques</a>
 
   <button id="enter" type="button">
     <span class="disc">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="45"/><circle class="fill" id="progress" cx="50" cy="50" r="45"/></svg>
-      <span class="word" id="word">Explorer</span>
+      <span class="word" id="word" data-i18n="enter.explore">Explorer</span>
     </span>
-    <span class="hint" id="hint">Préparation de la scène…</span>
+    <span class="hint" id="hint" data-i18n="enter.preparing-the-scene">Préparation de la scène…</span>
   </button>
-  <button id="enter-mute" type="button" aria-label="Explorer sans le son" title="Explorer sans le son">
+  <button id="enter-mute" type="button" aria-label="Explorer sans le son" title="Explorer sans le son" data-i18n-aria-label="stage.explore-without-sound" data-i18n-title="stage.explore-without-sound">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l10-2v12.5"/><ellipse cx="6.5" cy="17.5" rx="2.5" ry="2.2"/><ellipse cx="16.5" cy="15.5" rx="2.5" ry="2.2"/><path class="slash" d="M3.5 3.5l17 17"/></svg>
-    <span>Sans le son</span>
+    <span data-i18n="enter-mute.no-sound">Sans le son</span>
   </button>
 
-  <div id="tips">Glisser : tourner · Maj + glisser : déplacer · Molette : zoom · Échap : sortir</div>
+  <div id="tips" data-i18n="stage.drag-turn-shift-drag">Glisser : tourner · Maj + glisser : déplacer · Molette : zoom · Échap : sortir</div>
 
   <div id="dock" inert>
     <div id="m-corner"></div>
-    <div id="m-sheet"><div id="m-decor"><b>Décor</b></div><div id="m-air"></div></div>
+    <div id="m-sheet"><div id="m-decor"><b data-i18n="m-decor.setting">Décor</b></div><div id="m-air"></div></div>
     <nav id="m-bar">
-      <button type="button" id="b-decor" aria-pressed="false">Décor</button>
-      <button type="button" id="b-air" aria-pressed="false">Ambiance</button>
+      <button type="button" id="b-decor" aria-pressed="false" data-i18n="m-bar.setting">Décor</button>
+      <button type="button" id="b-air" aria-pressed="false" data-i18n="m-bar.mood">Ambiance</button>
     </nav>
-    <div id="stages" role="radiogroup" aria-label="Décor"></div>
+    <div id="stages" role="radiogroup" aria-label="Décor" data-i18n-aria-label="dock.setting"></div>
     <div id="air">
-      <span>Moment</span><div class="seg" id="a-time" role="radiogroup" aria-label="Moment"></div>
-      <span>Météo</span><div class="seg" id="a-weather" role="radiogroup" aria-label="Météo"></div>
+      <span data-i18n="air.time">Moment</span><div class="seg" id="a-time" role="radiogroup" aria-label="Moment" data-i18n-aria-label="air.time"></div>
+      <span data-i18n="air.weather">Météo</span><div class="seg" id="a-weather" role="radiogroup" aria-label="Météo" data-i18n-aria-label="air.weather"></div>
     </div>
     <div class="bar">
       <div id="quick"></div>
       <div class="actions">
-        <button type="button" id="b-settings" aria-pressed="false">Réglages du décor <em id="count"></em></button>
-        <button type="button" id="b-explode" aria-pressed="false">Écarteler</button>
-        <button type="button" id="b-spin" aria-pressed="false">Rotation</button>
-        <button type="button" id="b-center">Recentrer</button>
-        <button type="button" id="b-sound" aria-pressed="true">Son</button>
-        <button type="button" id="b-full">Plein écran</button>
-        <button type="button" id="b-exit" class="ghost">Sortir</button>
+        <button type="button" id="b-settings" aria-pressed="false"><span id="settings-label" data-i18n="b-settings.setting-controls">Réglages du décor</span> <em id="count"></em></button>
+        <button type="button" id="b-explode" aria-pressed="false" data-i18n="dock.explode">Écarteler</button>
+        <button type="button" id="b-spin" aria-pressed="false" data-i18n="dock.rotate">Rotation</button>
+        <button type="button" id="b-center" data-i18n="dock.recentre">Recentrer</button>
+        <button type="button" id="b-sound" aria-pressed="true" data-i18n="dock.sound">Son</button>
+        <button type="button" id="b-full" data-i18n="dock.full-screen">Plein écran</button>
+        <button type="button" id="b-exit" class="ghost" data-i18n="dock.leave">Sortir</button>
       </div>
     </div>
   </div>
 
   <aside id="panel" inert>
-    <div class="head"><button type="button" id="p-close" aria-label="Fermer"></button><b id="p-title">Réglages</b><button type="button" id="p-reset">Réinitialiser</button></div>
+    <div class="head"><button type="button" id="p-close" aria-label="Fermer" data-i18n-aria-label="panel.close"></button><b id="p-title" data-i18n="panel.controls">Réglages</b><button type="button" id="p-reset" data-i18n="panel.reset">Réinitialiser</button></div>
     <div id="p-tabs"></div>
     <div id="p-body"></div>
   </aside>
@@ -81,191 +81,191 @@
 
 <div class="page">
 <section class="stats" id="features">
-  <div><b>4</b><span>ateliers : pièce, modèle, scène, notice</span></div>
-  <div><b>11</b><span>décors prêts à l’emploi</span></div>
-  <div><b>.ldr .mpd .dat</b><span>lus directement</span></div>
-  <div><b>.pdf .mp4 .glb .obj .csv</b><span>en sortie</span></div>
+  <div><b>4</b><span data-i18n="features.workshops-part-model-scene">ateliers : pièce, modèle, scène, notice</span></div>
+  <div><b>11</b><span data-i18n="features.ready-made-settings">décors prêts à l’emploi</span></div>
+  <div><b>.ldr .mpd .dat</b><span data-i18n="features.read-directly">lus directement</span></div>
+  <div><b>.pdf .mp4 .glb .obj .csv</b><span data-i18n="features.as-output">en sortie</span></div>
 </section>
 
-<nav class="toc" aria-label="Fonctionnalités">
-  <a href="#parts">Pièces</a><a href="#models">Modèles</a><a href="#review">Revue</a><a href="#staging">Mise en scène</a><a href="#export">Images et vidéos</a><a href="#instructions">Notice</a><a href="#cli">CLI</a><a href="#ai">IA</a><a href="#macos">macOS</a>
+<nav class="toc" aria-label="Fonctionnalités" data-i18n-aria-label="page.features">
+  <a href="#parts" data-i18n="nav.parts">Pièces</a><a href="#models" data-i18n="nav.models">Modèles</a><a href="#review" data-i18n="nav.review">Revue</a><a href="#staging" data-i18n="nav.staging">Mise en scène</a><a href="#export" data-i18n="nav.images-and-video">Images et vidéos</a><a href="#instructions" data-i18n="nav.instructions">Notice</a><a href="#cli">CLI</a><a href="#ai" data-i18n="nav.ai">IA</a><a href="#macos">macOS</a>
 </nav>
 
 <section class="intro reveal">
-  <h2>De la première arête au film fini</h2>
-  <p>Dessiner une pièce, concevoir un modèle, le contrôler, le mettre en scène et en tirer la notice : tout se fait sur les mêmes fichiers LDraw.</p>
+  <h2 data-i18n="intro.from-the-first-edge">De la première arête au film fini</h2>
+  <p data-i18n="intro.draw-a-part-design">Dessiner une pièce, concevoir un modèle, le contrôler, le mettre en scène et en tirer la notice : tout se fait sur les mêmes fichiers LDraw.</p>
 </section>
 <section class="mode" id="parts">
   <div class="text reveal">
-    <p class="tag green">01 · Pièces</p>
-    <h2>Dessinez une pièce,<br>puis relisez-la.</h2>
-    <p>Un éditeur de pièces <code>.dat</code> complet, avec la vue 3D et le texte LDraw côte à côte.</p>
-    <ul><li>Sommets, arêtes, triangles, quads, lignes conditionnelles et sous-fichiers</li><li>Déplacer, tourner, mettre à l’échelle, miroir, avec aimantation sur la grille</li><li>Extrusion, rectification et fusion de quads, symétrie</li><li>Image de référence par vue, encombrement en tenons et en plaques</li><li>Vues pleine, fil de fer, BFC et facettes</li><li>Vérifications en continu : faces dégénérées ou gauches, jonctions en T, doublons, recouvrements, en-tête</li></ul>
+    <p class="tag green" data-i18n="parts.01-parts">01 · Pièces</p>
+    <h2 data-i18n="parts.draw-a-part-then">Dessinez une pièce,<br>puis relisez-la.</h2>
+    <p data-i18n="parts.a-complete-dat-part">Un éditeur de pièces <code>.dat</code> complet, avec la vue 3D et le texte LDraw côte à côte.</p>
+    <ul><li data-i18n="parts.vertices-edges-triangles-quads">Sommets, arêtes, triangles, quads, lignes conditionnelles et sous-fichiers</li><li data-i18n="parts.move-rotate-scale-mirror">Déplacer, tourner, mettre à l’échelle, miroir, avec aimantation sur la grille</li><li data-i18n="parts.extrude-rectify-and-merge">Extrusion, rectification et fusion de quads, symétrie</li><li data-i18n="parts.a-reference-picture-per">Image de référence par vue, encombrement en tenons et en plaques</li><li data-i18n="parts.solid-wireframe-bfc-and">Vues pleine, fil de fer, BFC et facettes</li><li data-i18n="parts.continuous-checks-degenerate-or">Vérifications en continu : faces dégénérées ou gauches, jonctions en T, doublons, recouvrements, en-tête</li></ul>
   </div>
-  <figure class="window reveal"><img src="assets/img/page/part.jpg" width="1600" height="1000" alt="L’éditeur de pièce de Tessera Studio" loading="lazy" decoding="async"></figure>
+  <figure class="window reveal"><img src="assets/img/page/part.jpg" width="1600" height="1000" alt="L’éditeur de pièce de Tessera Studio" loading="lazy" decoding="async" data-i18n-alt="parts.the-tessera-studio-part"></figure>
 </section>
 <section class="mode flip band" id="models">
   <div class="text reveal">
-    <p class="tag blue">02 · Modèles</p>
-    <h2>Concevez brique<br>par brique.</h2>
-    <p>Toute la bibliothèque LDraw sous la main, et des pièces qui s’accrochent comme les vraies.</p>
-    <ul><li>Recherche de pièces, favoris, couleurs</li><li>Aimantation aux tenons, pose sur les pièces dessous, superpositions empêchées</li><li>Arbre du modèle, sous-modèles et étapes de montage</li><li>Construire avec votre stock de pièces (liste CSV)</li><li>Annuler et rétablir, tutoriels intégrés</li></ul>
+    <p class="tag blue" data-i18n="models.02-models">02 · Modèles</p>
+    <h2 data-i18n="models.design-brick-by-brick">Concevez brique<br>par brique.</h2>
+    <p data-i18n="models.the-whole-ldraw-library">Toute la bibliothèque LDraw sous la main, et des pièces qui s’accrochent comme les vraies.</p>
+    <ul><li data-i18n="models.part-search-favourites-colours">Recherche de pièces, favoris, couleurs</li><li data-i18n="models.stud-snapping-parts-settle">Aimantation aux tenons, pose sur les pièces dessous, superpositions empêchées</li><li data-i18n="models.model-tree-sub-models">Arbre du modèle, sous-modèles et étapes de montage</li><li data-i18n="models.build-with-your-own">Construire avec votre stock de pièces (liste CSV)</li><li data-i18n="models.undo-and-redo-built">Annuler et rétablir, tutoriels intégrés</li></ul>
   </div>
-  <figure class="window reveal"><img src="assets/img/page/model.jpg" width="1600" height="1000" alt="L’éditeur de modèle avec un X-wing en briques" loading="lazy" decoding="async"></figure>
+  <figure class="window reveal"><img src="assets/img/page/model.jpg" width="1600" height="1000" alt="L’éditeur de modèle avec un X-wing en briques" loading="lazy" decoding="async" data-i18n-alt="models.the-model-editor-with"></figure>
 </section>
 <section class="mode" id="review">
   <div class="text reveal">
-    <p class="tag orange">03 · Revue</p>
-    <h2>Contrôlez avant<br>de partager.</h2>
-    <p>Le contrôle qualité relit le modèle, explique chaque problème et corrige en un clic ceux qui peuvent l’être.</p>
-    <ul><li>Revue visuelle : étapes pas à pas, groupes, filtres, arêtes et lignes conditionnelles</li><li>Pièces qui se chevauchent, isolées, mal emboîtées ou hors grille</li><li>Axes et pins décalés, tournés ou dans le mauvais trou</li><li>Références introuvables, couleurs inconnues ou jamais produites</li><li>Étapes vides, en-têtes incomplets, pièces non officielles</li><li>Rapport en JSON, CSV ou texte, liste des pièces (BOM)</li></ul><pre class="report"><code>Contrôle qualité — 42110-1.mpd
+    <p class="tag orange" data-i18n="review.03-review">03 · Revue</p>
+    <h2 data-i18n="review.check-before-you-share">Contrôlez avant<br>de partager.</h2>
+    <p data-i18n="review.the-quality-check-reads">Le contrôle qualité relit le modèle, explique chaque problème et corrige en un clic ceux qui peuvent l’être.</p>
+    <ul><li data-i18n="review.visual-review-steps-one">Revue visuelle : étapes pas à pas, groupes, filtres, arêtes et lignes conditionnelles</li><li data-i18n="review.overlapping-isolated-badly-seated">Pièces qui se chevauchent, isolées, mal emboîtées ou hors grille</li><li data-i18n="review.axles-and-pins-offset">Axes et pins décalés, tournés ou dans le mauvais trou</li><li data-i18n="review.missing-references-unknown-or">Références introuvables, couleurs inconnues ou jamais produites</li><li data-i18n="review.empty-steps-incomplete-headers">Étapes vides, en-têtes incomplets, pièces non officielles</li><li data-i18n="review.report-as-json-csv">Rapport en JSON, CSV ou texte, liste des pièces (BOM)</li></ul><pre class="report"><code data-i18n="review.quality-check-42110-1">Contrôle qualité — 42110-1.mpd
 <em>WARN</em> Étape vide  (rearaxle.ldr · l. 78) [fix]
 info Position hors grille  4519.dat  Δ0.35 LDU [fix]
 info Position hors grille  3713.dat  Δ0.35 LDU [fix]
 info Pièce isolée  6628.dat  Δ3.25 LDU
 …</code></pre>
   </div>
-  <figure class="window reveal"><img src="assets/img/page/ui-viewer.jpg" width="1280" height="803" alt="Le mode Viewer de Tessera Studio" loading="lazy" decoding="async"></figure>
+  <figure class="window reveal"><img src="assets/img/page/ui-viewer.jpg" width="1280" height="803" alt="Le mode Viewer de Tessera Studio" loading="lazy" decoding="async" data-i18n-alt="review.the-viewer-mode-of"></figure>
 </section>
 <section class="band decors" id="settings">
-  <div class="reveal"><p class="tag orange">Décors</p></div>
+  <div class="reveal"><p class="tag orange" data-i18n="settings.settings">Décors</p></div>
   <div class="split reveal">
-    <h2>Un décor n’est pas<br>un fond d’écran.</h2>
-    <div><p>Chaque décor est une scène 3D complète : ciel, soleil, relief, eau, végétation, lumières. Et chacun a ses propres réglages, tous animables dans la timeline.</p>
-    <p class="strong">11 décors · 49 réglages rien que pour le Désert</p></div>
+    <h2 data-i18n="settings.a-setting-is-not">Un décor n’est pas<br>un fond d’écran.</h2>
+    <div><p data-i18n="settings.each-setting-is-a">Chaque décor est une scène 3D complète : ciel, soleil, relief, eau, végétation, lumières. Et chacun a ses propres réglages, tous animables dans la timeline.</p>
+    <p class="strong" data-i18n="settings.11-settings-49-controls">11 décors · 49 réglages rien que pour le Désert</p></div>
   </div>
-  <img class="big reveal" src="assets/img/page/var-0.jpg" width="2560" height="1280" alt="Le Defender dans le désert" loading="lazy" decoding="async">
-  <h3>Le même décor, quelques curseurs plus loin</h3>
-  <div class="variants reveal"><button type="button" aria-pressed="true" data-src="assets/img/page/var-0.jpg"><img src="assets/img/page/var-0-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Le désert</b><small>réglages de départ</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-1.jpg"><img src="assets/img/page/var-1-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Fin de journée</b><small>soleil bas</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-2.jpg"><img src="assets/img/page/var-2-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Cirque rocheux</b><small>relief circulaire</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-3.jpg"><img src="assets/img/page/var-3-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Plaine ouverte</b><small>relief et cascades masqués</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-4.jpg"><img src="assets/img/page/var-4-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Grande cascade</b><small>sentier masqué</small></button></div>
-  <h3>Onze mondes de départ</h3>
-  <div class="thumbs reveal"><figure><img src="assets/img/page/decor-desert.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Désert</figcaption></figure><figure><img src="assets/img/page/decor-vallee-montagneuse.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Vallée</figcaption></figure><figure><img src="assets/img/page/decor-jungle.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Jungle</figcaption></figure><figure><img src="assets/img/page/decor-marecage.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Marécage</figcaption></figure><figure><img src="assets/img/page/decor-desert-toundra.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Toundra</figcaption></figure><figure><img src="assets/img/page/decor-desert-arctic.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Désert arctique</figcaption></figure><figure><img src="assets/img/page/decor-ocean-tropical.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Océan tropical</figcaption></figure><figure><img src="assets/img/page/decor-ocean-arctic.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Océan arctique</figcaption></figure><figure><img src="assets/img/page/decor-studio.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Studio photo</figcaption></figure><figure><img src="assets/img/page/decor-showroom.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Salle sombre</figcaption></figure><figure><img src="assets/img/page/decor-plateau.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Plateau</figcaption></figure></div>
+  <img class="big reveal" src="assets/img/page/var-0.jpg" width="2560" height="1280" alt="Le Defender dans le désert" loading="lazy" decoding="async" data-i18n-alt="settings.the-defender-in-the">
+  <h3 data-i18n="settings.the-same-setting-a">Le même décor, quelques curseurs plus loin</h3>
+  <div class="variants reveal"><button type="button" aria-pressed="true" data-src="assets/img/page/var-0.jpg"><img src="assets/img/page/var-0-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b data-i18n="settings.the-desert">Le désert</b><small data-i18n="settings.starting-values">réglages de départ</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-1.jpg"><img src="assets/img/page/var-1-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b data-i18n="settings.end-of-day">Fin de journée</b><small data-i18n="settings.low-sun">soleil bas</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-2.jpg"><img src="assets/img/page/var-2-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b data-i18n="settings.rocky-cirque">Cirque rocheux</b><small data-i18n="settings.circular-terrain">relief circulaire</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-3.jpg"><img src="assets/img/page/var-3-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b data-i18n="settings.open-plain">Plaine ouverte</b><small data-i18n="settings.mountains-and-falls-hidden">relief et cascades masqués</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-4.jpg"><img src="assets/img/page/var-4-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b data-i18n="settings.great-waterfall">Grande cascade</b><small data-i18n="settings.path-hidden">sentier masqué</small></button></div>
+  <h3 data-i18n="settings.eleven-worlds-to-start">Onze mondes de départ</h3>
+  <div class="thumbs reveal"><figure><img src="assets/img/page/decor-desert.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.desert">Désert</figcaption></figure><figure><img src="assets/img/page/decor-vallee-montagneuse.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.valley">Vallée</figcaption></figure><figure><img src="assets/img/page/decor-jungle.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.jungle">Jungle</figcaption></figure><figure><img src="assets/img/page/decor-marecage.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.swamp">Marécage</figcaption></figure><figure><img src="assets/img/page/decor-desert-toundra.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.tundra">Toundra</figcaption></figure><figure><img src="assets/img/page/decor-desert-arctic.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.arctic-desert">Désert arctique</figcaption></figure><figure><img src="assets/img/page/decor-ocean-tropical.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.tropical-ocean">Océan tropical</figcaption></figure><figure><img src="assets/img/page/decor-ocean-arctic.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.arctic-ocean">Océan arctique</figcaption></figure><figure><img src="assets/img/page/decor-studio.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.photo-studio">Studio photo</figcaption></figure><figure><img src="assets/img/page/decor-showroom.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.dark-room">Salle sombre</figcaption></figure><figure><img src="assets/img/page/decor-plateau.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption data-i18n="settings.turntable">Plateau</figcaption></figure></div>
 </section>
 
 <section class="mode" id="staging">
   <div class="text reveal">
-    <p class="tag orange">04 · Mise en scène</p>
-    <h2>Plusieurs caméras,<br>une seule image.</h2>
-    <p>Placez des caméras de prise de vue, puis assemblez-les en compositions multi-vues.</p>
-    <ul><li>Diagonale, côte à côte, empilées, bandes, incrustation, grille</li><li>Formes, masques, bordures et calques, tous animables</li><li>Coupes et transitions : fondu, volet, iris, poussée</li><li>Caméras visant un point d’intérêt, une pièce ou le soleil</li><li>Profondeur de champ, écran partagé, stéréo</li></ul>
+    <p class="tag orange" data-i18n="staging.04-staging">04 · Mise en scène</p>
+    <h2 data-i18n="staging.several-cameras-one-picture">Plusieurs caméras,<br>une seule image.</h2>
+    <p data-i18n="staging.place-shooting-cameras-then">Placez des caméras de prise de vue, puis assemblez-les en compositions multi-vues.</p>
+    <ul><li data-i18n="staging.diagonal-side-by-side">Diagonale, côte à côte, empilées, bandes, incrustation, grille</li><li data-i18n="staging.shapes-masks-borders-and">Formes, masques, bordures et calques, tous animables</li><li data-i18n="staging.cuts-and-transitions-fade">Coupes et transitions : fondu, volet, iris, poussée</li><li data-i18n="staging.cameras-aiming-at-a">Caméras visant un point d’intérêt, une pièce ou le soleil</li><li data-i18n="staging.depth-of-field-split">Profondeur de champ, écran partagé, stéréo</li></ul>
   </div>
-  <figure class="window reveal"><img src="assets/img/page/compose.jpg" width="1600" height="1000" alt="Une composition en diagonale de deux caméras" loading="lazy" decoding="async"></figure>
+  <figure class="window reveal"><img src="assets/img/page/compose.jpg" width="1600" height="1000" alt="Une composition en diagonale de deux caméras" loading="lazy" decoding="async" data-i18n-alt="staging.a-diagonal-composition-of"></figure>
 </section>
 <section class="wide band">
   <div class="split reveal">
-    <div><p class="tag orange">Animation</p><h2>Du modèle au plan de cinéma.</h2></div>
-    <p>Une timeline à images clés : caméras, coupes, assemblage et éclaté du modèle, décor, lumières et compositions. Les formules animent ce que les clés ne font pas.</p>
+    <div><p class="tag orange" data-i18n="wide.animation">Animation</p><h2 data-i18n="wide.from-model-to-film">Du modèle au plan de cinéma.</h2></div>
+    <p data-i18n="wide.a-keyframe-timeline-cameras">Une timeline à images clés : caméras, coupes, assemblage et éclaté du modèle, décor, lumières et compositions. Les formules animent ce que les clés ne font pas.</p>
   </div>
-  <figure class="window reveal"><img src="assets/img/page/ui-anim.jpg" width="1728" height="1085" alt="La timeline de Tessera Studio" loading="lazy" decoding="async"></figure>
+  <figure class="window reveal"><img src="assets/img/page/ui-anim.jpg" width="1728" height="1085" alt="La timeline de Tessera Studio" loading="lazy" decoding="async" data-i18n-alt="wide.the-tessera-studio-timeline"></figure>
 </section>
 
 <section class="wide" id="export">
   <div class="split reveal">
-    <div><p class="tag blue">05 · Images et vidéos</p><h2>Un rendu photoréaliste,<br>à la taille voulue.</h2></div>
-    <p>Ombres, reflets, ciels et lumières du décor, profondeur de champ. Une prise de vue, toutes les caméras d’un coup, une planche multi-angle ou une vidéo MP4.</p>
+    <div><p class="tag blue" data-i18n="export.05-images-and-video">05 · Images et vidéos</p><h2 data-i18n="export.photorealistic-rendering-at-any">Un rendu photoréaliste,<br>à la taille voulue.</h2></div>
+    <p data-i18n="export.shadows-reflections-the-settings">Ombres, reflets, ciels et lumières du décor, profondeur de champ. Une prise de vue, toutes les caméras d’un coup, une planche multi-angle ou une vidéo MP4.</p>
   </div>
-  <div class="pair"><figure class="reveal"><img src="assets/img/page/export.jpg" width="1600" height="900" alt="Le Defender rendu dans la salle sombre" loading="lazy" decoding="async"></figure><figure class="reveal"><img src="assets/img/page/stereo.jpg" width="1600" height="900" alt="Le même modèle en anaglyphe" loading="lazy" decoding="async"></figure></div>
-  <p class="chips"><span>PNG</span><span>MP4</span><span>Planche multi-angle</span><span>Stéréo côte à côte, croisée ou anaglyphe</span><span>Modèle 3D en .glb et .obj</span></p>
+  <div class="pair"><figure class="reveal"><img src="assets/img/page/export.jpg" width="1600" height="900" alt="Le Defender rendu dans la salle sombre" loading="lazy" decoding="async" data-i18n-alt="export.the-defender-rendered-in"></figure><figure class="reveal"><img src="assets/img/page/stereo.jpg" width="1600" height="900" alt="Le même modèle en anaglyphe" loading="lazy" decoding="async" data-i18n-alt="export.the-same-model-as"></figure></div>
+  <p class="chips"><span>PNG</span><span>MP4</span><span data-i18n="export.multi-angle-sheet">Planche multi-angle</span><span data-i18n="export.side-by-side-cross">Stéréo côte à côte, croisée ou anaglyphe</span><span data-i18n="export.3d-model-as-glb">Modèle 3D en .glb et .obj</span></p>
 </section>
 
 <section class="band mode notice" id="instructions">
   <div class="text reveal">
-    <p class="tag purple">06 · Notice</p>
-    <h2>Une notice à votre façon.</h2>
-    <p>Tirée des étapes du modèle, puis réglée page par page.</p>
-    <ul><li>Chaque vue : tourner l’image, pour une étape, les suivantes ou tout le chapitre</li><li>Contour des nouvelles pièces, flèches, pointillés, multiplicateurs, estompage de l’existant</li><li>Sous-assemblages, chapitres à couper ou à joindre, pages d’ouverture</li><li>Page de garde classique ou plein cadre, avec ou sans décor</li><li>Liste des pièces en grille ou en tableau, barres à l’échelle 1:1</li><li>Portrait ou paysage, export PDF ou PNG des pages choisies</li></ul>
-    <div class="figures"><div><b>407</b><span>étapes</span></div><div><b>27</b><span>chapitres</span></div><div><b>2 617</b><span>pièces</span></div></div>
-    <p class="small">Exemple : set 42110, calculé à partir du fichier LDraw.</p>
+    <p class="tag purple" data-i18n="instructions.06-instructions">06 · Notice</p>
+    <h2 data-i18n="instructions.instructions-your-way">Une notice à votre façon.</h2>
+    <p data-i18n="instructions.drawn-from-the-models">Tirée des étapes du modèle, puis réglée page par page.</p>
+    <ul><li data-i18n="instructions.each-view-turn-the">Chaque vue : tourner l’image, pour une étape, les suivantes ou tout le chapitre</li><li data-i18n="instructions.outline-on-new-parts">Contour des nouvelles pièces, flèches, pointillés, multiplicateurs, estompage de l’existant</li><li data-i18n="instructions.sub-assemblies-chapters-to">Sous-assemblages, chapitres à couper ou à joindre, pages d’ouverture</li><li data-i18n="instructions.classic-or-full-bleed">Page de garde classique ou plein cadre, avec ou sans décor</li><li data-i18n="instructions.parts-list-as-a">Liste des pièces en grille ou en tableau, barres à l’échelle 1:1</li><li data-i18n="instructions.portrait-or-landscape-pdf">Portrait ou paysage, export PDF ou PNG des pages choisies</li></ul>
+    <div class="figures"><div><b>407</b><span data-i18n="instructions.steps">étapes</span></div><div><b>27</b><span data-i18n="instructions.chapters">chapitres</span></div><div><b>2 617</b><span data-i18n="instructions.parts">pièces</span></div></div>
+    <p class="small" data-i18n="instructions.example-set-42110-computed">Exemple : set 42110, calculé à partir du fichier LDraw.</p>
   </div>
   <div class="fan reveal" aria-hidden="true"><img src="assets/img/page/notice-chapter.jpg" width="520" height="736" alt="" loading="lazy" decoding="async"><img src="assets/img/page/notice-parts.jpg" width="520" height="736" alt="" loading="lazy" decoding="async"><img src="assets/img/page/notice-1.jpg" width="512" height="725" alt="" loading="lazy" decoding="async"><img src="assets/img/page/notice-step.jpg" width="520" height="736" alt="" loading="lazy" decoding="async"><img src="assets/img/page/notice-3.jpg" width="512" height="725" alt="" loading="lazy" decoding="async"></div>
 </section>
 
 <section class="cli" id="cli">
   <div class="split reveal">
-    <div><p class="tag green">07 · Ligne de commande</p><h2>Tout un dossier,<br>en une commande.</h2></div>
-    <p>Sur ordinateur, les modèles se traitent sans ouvrir de fenêtre : à mettre dans vos scripts.</p>
+    <div><p class="tag green" data-i18n="cli.07-command-line">07 · Ligne de commande</p><h2 data-i18n="cli.a-whole-folder-in">Tout un dossier,<br>en une commande.</h2></div>
+    <p data-i18n="cli.on-desktop-models-are">Sur ordinateur, les modèles se traitent sans ouvrir de fenêtre : à mettre dans vos scripts.</p>
   </div>
   <div class="commands">
     <div class="reveal">
-      <h3>Une image</h3>
-      <p>À la taille voulue, sans ouvrir de fenêtre.</p>
+      <h3 data-i18n="cli.a-picture">Une image</h3>
+      <p data-i18n="cli.at-any-size-without">À la taille voulue, sans ouvrir de fenêtre.</p>
       <pre><code>tessera-studio shot car.mpd car.png \
     --size 3840x2160</code></pre>
     </div>
     <div class="reveal">
-      <h3>Une vidéo</h3>
-      <p>Les plans et l’animation d’une scène, rendus en MP4.</p>
+      <h3 data-i18n="cli.a-video">Une vidéo</h3>
+      <p data-i18n="cli.the-shots-and-animation">Les plans et l’animation d’une scène, rendus en MP4.</p>
       <pre><code>tessera-studio shot car.mpd car.png \
     --scene scene.json \
     --render-sequence --video car.mp4</code></pre>
     </div>
     <div class="reveal">
-      <h3>Les notices</h3>
-      <p>Un PDF par modèle, pour tout un dossier.</p>
+      <h3 data-i18n="cli.the-instructions">Les notices</h3>
+      <p data-i18n="cli.one-pdf-per-model">Un PDF par modèle, pour tout un dossier.</p>
       <pre><code>for f in *.mpd; do
   tessera-studio notice "$f" "${f%.mpd}.pdf"
 done</code></pre>
     </div>
     <div class="reveal">
-      <h3>Le contrôle qualité</h3>
-      <p>Le rapport en texte, JSON ou CSV.</p>
+      <h3 data-i18n="cli.the-quality-check">Le contrôle qualité</h3>
+      <p data-i18n="cli.the-report-as-text">Le rapport en texte, JSON ou CSV.</p>
       <pre><code>tessera-studio check car.mpd report.csv</code></pre>
     </div>
     <div class="reveal">
-      <h3>La liste des pièces</h3>
-      <p>Références, couleurs et quantités.</p>
+      <h3 data-i18n="cli.the-parts-list">La liste des pièces</h3>
+      <p data-i18n="cli.references-colours-and-quantities">Références, couleurs et quantités.</p>
       <pre><code>tessera-studio bom car.mpd pieces.csv</code></pre>
     </div>
     <div class="reveal">
-      <h3>L’export 3D</h3>
-      <p>Le modèle en glTF binaire ou en OBJ.</p>
+      <h3 data-i18n="cli.3d-export">L’export 3D</h3>
+      <p data-i18n="cli.the-model-as-binary">Le modèle en glTF binaire ou en OBJ.</p>
       <pre><code>tessera-studio export car.mpd car.glb</code></pre>
     </div>
   </div>
 </section>
 <section class="auto band" id="ai">
-  <div class="medal reveal"><span><b>IA</b><em>Ready</em></span></div>
+  <div class="medal reveal"><span><b data-i18n="ai.ai">IA</b><em data-i18n="ai.ready">Ready</em></span></div>
   <div class="split reveal">
-    <div><p class="tag purple">08 · IA Ready</p><h2>Demandez<br>à votre IA.</h2></div>
-    <p>Sur ordinateur, votre IA travaille dans le studio, avec vous : elle règle le décor, place les caméras, anime, retouche le modèle, puis regarde le résultat.</p>
+    <div><p class="tag purple" data-i18n="ai.08-ai-ready">08 · IA Ready</p><h2 data-i18n="ai.ask-your-ai">Demandez<br>à votre IA.</h2></div>
+    <p data-i18n="ai.on-desktop-your-ai">Sur ordinateur, votre IA travaille dans le studio, avec vous : elle règle le décor, place les caméras, anime, retouche le modèle, puis regarde le résultat.</p>
   </div>
   <div class="examples">
     <figure class="reveal">
-      <p class="ask"><q>Recolore en noir et orange.</q></p>
-      <img src="assets/img/page/ai-recolor.jpg" width="1280" height="720" alt="Le Defender repeint en noir et orange" loading="lazy" decoding="async">
-      <figcaption>Le modèle repeint par l’IA.</figcaption>
+      <p class="ask"><q data-i18n="ai.recolor-in-black-and">Recolore en noir et orange.</q></p>
+      <img src="assets/img/page/ai-recolor.jpg" width="1280" height="720" alt="Le Defender repeint en noir et orange" loading="lazy" decoding="async" data-i18n-alt="ai.the-defender-repainted-black">
+      <figcaption data-i18n="ai.the-model-repainted-by">Le modèle repeint par l’IA.</figcaption>
     </figure>
     <figure class="reveal">
-      <p class="ask"><q>Fais-moi un spot publicitaire voiture.</q></p>
-      <button type="button" class="video" data-video="1aOdbpzwGBM" aria-label="Lire la vidéo (YouTube)"><img src="assets/img/page/ai-spot.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></button>
-      <figcaption>Les plans réalisés par l’IA, à voir sur <a href="https://www.youtube.com/watch?v=1aOdbpzwGBM" rel="noopener" target="_blank">YouTube</a>.</figcaption>
+      <p class="ask"><q data-i18n="ai.make-me-a-car">Fais-moi un spot publicitaire voiture.</q></p>
+      <button type="button" class="video" data-video="1aOdbpzwGBM" aria-label="Lire la vidéo (YouTube)" data-i18n-aria-label="ai.play-the-video-youtube"><img src="assets/img/page/ai-spot.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></button>
+      <figcaption data-i18n="ai.the-shots-made-by">Les plans réalisés par l’IA, à voir sur <a href="https://www.youtube.com/watch?v=1aOdbpzwGBM" rel="noopener" target="_blank">YouTube</a>.</figcaption>
     </figure>
   </div>
-  <div class="reveal can"><ul><li>Scène : décor, réglages, caméras, images clés, coupes</li><li>Modèle : chercher, poser, déplacer, colorier, organiser les étapes</li><li>Retour : captures, planches et séquences d’images</li><li>Local seulement, protégé par un jeton, lecture et écriture limitées aux dossiers que vous choisissez</li></ul></div>
+  <div class="reveal can"><ul><li data-i18n="ai.scene-setting-controls-cameras">Scène : décor, réglages, caméras, images clés, coupes</li><li data-i18n="ai.model-search-place-move">Modèle : chercher, poser, déplacer, colorier, organiser les étapes</li><li data-i18n="ai.feedback-captures-contact-sheets">Retour : captures, planches et séquences d’images</li><li data-i18n="ai.local-only-protected-by">Local seulement, protégé par un jeton, lecture et écriture limitées aux dossiers que vous choisissez</li></ul></div>
 </section>
 <section class="mode" id="macos">
   <div class="text reveal">
-    <p class="tag purple">09 · macOS</p>
-    <h2>Chez lui<br>dans le Finder.</h2>
-    <p>L’application macOS s’intègre aux fichiers que vous manipulez.</p>
-    <ul><li>Coup d’œil (barre d’espace) sur un <code>.mpd</code> ou un <code>.tsra</code> : image, pièces, étapes, caméras, animation</li><li>Double-clic pour ouvrir un modèle ou une composition</li><li>Icônes de documents et vignettes</li><li>L’archive <code>.tsra</code> réunit modèle, décor, caméras, animation et notice en un seul fichier</li></ul>
+    <p class="tag purple" data-i18n="macos.09-macos">09 · macOS</p>
+    <h2 data-i18n="macos.at-home-in-the">Chez lui<br>dans le Finder.</h2>
+    <p data-i18n="macos.the-macos-application-fits">L’application macOS s’intègre aux fichiers que vous manipulez.</p>
+    <ul><li data-i18n="macos.quick-look-space-bar">Coup d’œil (barre d’espace) sur un <code>.mpd</code> ou un <code>.tsra</code> : image, pièces, étapes, caméras, animation</li><li data-i18n="macos.double-click-to-open">Double-clic pour ouvrir un modèle ou une composition</li><li data-i18n="macos.document-icons-and-thumbnails">Icônes de documents et vignettes</li><li data-i18n="macos.the-tsra-archive-holds">L’archive <code>.tsra</code> réunit modèle, décor, caméras, animation et notice en un seul fichier</li></ul>
   </div>
-  <figure class="window reveal"><img src="assets/img/page/quicklook.jpg" width="900" height="700" alt="Coup d’œil du Finder sur une composition Tessera" loading="lazy" decoding="async"></figure>
+  <figure class="window reveal"><img src="assets/img/page/quicklook.jpg" width="900" height="700" alt="Coup d’œil du Finder sur une composition Tessera" loading="lazy" decoding="async" data-i18n-alt="macos.finder-quick-look-on"></figure>
 </section>
 <section class="mode big band">
   <div class="text reveal">
-    <p class="tag blue">Grands modèles</p>
-    <h2>Cinq millions<br>de triangles.</h2>
-    <p>Le même modèle, au même cadrage : son rendu, puis chaque triangle d’une couleur. Glissez pour comparer.</p>
-    <div class="figures"><span><b>12 012</b><small>pièces</small></span><span><b>5 057 808</b><small>triangles</small></span><span><b>471</b><small>sous-ensembles</small></span></div>
+    <p class="tag blue" data-i18n="big.large-models">Grands modèles</p>
+    <h2 data-i18n="big.five-million-triangles">Cinq millions<br>de triangles.</h2>
+    <p data-i18n="big.the-same-model-same">Le même modèle, au même cadrage : son rendu, puis chaque triangle d’une couleur. Glissez pour comparer.</p>
+    <div class="figures"><span><b>12 012</b><small data-i18n="big.parts">pièces</small></span><span><b>5 057 808</b><small data-i18n="big.triangles">triangles</small></span><span><b>471</b><small data-i18n="big.sub-assemblies">sous-ensembles</small></span></div>
   </div>
-  <figure class="compare reveal"><img src="assets/img/page/big.jpg" width="1040" height="1360" alt="Une grande basilique en briques" loading="lazy" decoding="async"><img class="top" src="assets/img/page/big-facets.jpg" width="1040" height="1360" alt="La même basilique, une couleur par triangle" loading="lazy" decoding="async"><input type="range" min="0" max="100" value="50" aria-label="Comparer le rendu et les facettes"></figure>
+  <figure class="compare reveal"><img src="assets/img/page/big.jpg" width="1040" height="1360" alt="Une grande basilique en briques" loading="lazy" decoding="async" data-i18n-alt="big.a-large-brick-basilica"><img class="top" src="assets/img/page/big-facets.jpg" width="1040" height="1360" alt="La même basilique, une couleur par triangle" loading="lazy" decoding="async" data-i18n-alt="big.the-same-basilica-one"><input type="range" min="0" max="100" value="50" aria-label="Comparer le rendu et les facettes" data-i18n-aria-label="big.compare-the-render-and"></figure>
 </section>
 
 <section class="mode embed" id="embed">
   <div class="text reveal">
-    <p class="tag blue">Intégrer</p>
-    <h2>Votre modèle dans<br>votre page web.</h2>
-    <p>Le viewer seul, sans l’éditeur : une balise HTML et une API JavaScript.</p>
+    <p class="tag blue" data-i18n="embed.embed">Intégrer</p>
+    <h2 data-i18n="embed.your-model-in-your">Votre modèle dans<br>votre page web.</h2>
+    <p data-i18n="embed.the-viewer-alone-without">Le viewer seul, sans l’éditeur : une balise HTML et une API JavaScript.</p>
     <pre><code>&lt;script type="module" src="tessera-viewer.js"&gt;
 &lt;/script&gt;
 &lt;tessera-viewer src="42110.mpd"
@@ -273,22 +273,22 @@ done</code></pre>
 &lt;/tessera-viewer&gt;
 <em>viewer.setStage('showroom')</em></code></pre>
   </div>
-  <figure class="reveal"><img src="assets/img/page/dark.jpg" width="1600" height="900" alt="Le Defender dans la salle sombre" loading="lazy" decoding="async"></figure>
+  <figure class="reveal"><img src="assets/img/page/dark.jpg" width="1600" height="900" alt="Le Defender dans la salle sombre" loading="lazy" decoding="async" data-i18n-alt="embed.the-defender-in-the"></figure>
 </section>
 
 <section class="final reveal">
-  <div><h2>Ouvrez votre premier modèle.</h2><p>Dans le navigateur, ou avec l’application de bureau. Bientôt disponible.</p></div>
-  <button type="button" id="back-up">Explorer la scène</button>
+  <div><h2 data-i18n="final.open-your-first-model">Ouvrez votre premier modèle.</h2><p data-i18n="final.in-the-browser-or">Dans le navigateur, ou avec l’application de bureau. Bientôt disponible.</p></div>
+  <button type="button" id="back-up" data-i18n="final.explore-the-scene">Explorer la scène</button>
 </section>
 
 <footer>
   <a class="brand" href="#"><img src="assets/img/logo.png" alt=""><b>Tessera</b></a>
   <div class="marks">
-    <p>LEGO® est une marque du groupe LEGO, qui ne parraine, n’autorise ni n’approuve ce projet.</p>
-    <p>LDraw™ est une marque détenue et concédée par la succession Jessiman.</p>
-    <p>Land Rover et Defender sont des marques de leurs propriétaires.</p>
+    <p data-i18n="footer.lego-is-a-trademark">LEGO® est une marque du groupe LEGO, qui ne parraine, n’autorise ni n’approuve ce projet.</p>
+    <p data-i18n="footer.ldrawtm-is-a-trademark">LDraw™ est une marque détenue et concédée par la succession Jessiman.</p>
+    <p data-i18n="footer.land-rover-and-defender">Land Rover et Defender sont des marques de leurs propriétaires.</p>
   </div>
-  <a href="credits.html">Crédits et marques</a>
+  <a href="credits.html" data-i18n="footer.credits-and-trademarks">Crédits et marques</a>
 </footer>
 </div>
 

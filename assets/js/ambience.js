@@ -3,8 +3,8 @@
 // Les ciels « Voilé, Couvert, Orage » reprennent les valeurs des ambiances du studio (sky.rs) ;
 // la pluie et la neige sont dessinées par la page, le moteur n'en a pas.
 
-export const TIMES = [['day', 'Journée'], ['sunset', 'Coucher de soleil']];
-export const WEATHERS = [['clear', 'Clair'], ['hazy', 'Voilé'], ['overcast', 'Couvert'], ['storm', 'Orage']];
+export const TIMES = [['day', 'time.day'], ['sunset', 'time.sunset']];
+export const WEATHERS = [['clear', 'weather.clear'], ['hazy', 'weather.hazy'], ['overcast', 'weather.overcast'], ['storm', 'weather.storm']];
 export const COLORS = new Set(['zenith', 'horizon', 'sun_color', 'color']);
 
 // soleil rasant mais du côté de la caméra, pour que le modèle reste lisible
