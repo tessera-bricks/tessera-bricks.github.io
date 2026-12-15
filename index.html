@@ -8,6 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img/tessera-favicon-32.png">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/page.css">
 </head>
 <body>
 
@@ -20,6 +21,7 @@
 
   <header>
     <a class="brand" href="#"><img src="assets/img/logo.png" alt=""><b>Tessera</b></a>
+    <nav><a href="#features">Fonctions</a><a href="#staging">Mise en scène</a><a href="#instructions">Notice</a><a href="#embed">Intégrer</a></nav>
     <span class="cta">Bientôt disponible</span>
   </header>
 
@@ -77,8 +79,221 @@
   </aside>
 </main>
 
-<script type="module" src="assets/viewer/tessera-viewer.js"></script>
+<div class="page">
+<section class="stats" id="features">
+  <div><b>4</b><span>ateliers : pièce, modèle, scène, notice</span></div>
+  <div><b>11</b><span>décors prêts à l’emploi</span></div>
+  <div><b>.ldr .mpd .dat</b><span>lus directement</span></div>
+  <div><b>.pdf .mp4 .glb .obj .csv</b><span>en sortie</span></div>
+</section>
+
+<nav class="toc" aria-label="Fonctionnalités">
+  <a href="#parts">Pièces</a><a href="#models">Modèles</a><a href="#review">Revue</a><a href="#staging">Mise en scène</a><a href="#export">Images et vidéos</a><a href="#instructions">Notice</a><a href="#cli">CLI</a><a href="#ai">IA</a><a href="#macos">macOS</a>
+</nav>
+
+<section class="intro reveal">
+  <h2>De la première arête au film fini</h2>
+  <p>Dessiner une pièce, concevoir un modèle, le contrôler, le mettre en scène et en tirer la notice : tout se fait sur les mêmes fichiers LDraw.</p>
+</section>
+<section class="mode" id="parts">
+  <div class="text reveal">
+    <p class="tag green">01 · Pièces</p>
+    <h2>Dessinez une pièce,<br>puis relisez-la.</h2>
+    <p>Un éditeur de pièces <code>.dat</code> complet, avec la vue 3D et le texte LDraw côte à côte.</p>
+    <ul><li>Sommets, arêtes, triangles, quads, lignes conditionnelles et sous-fichiers</li><li>Déplacer, tourner, mettre à l’échelle, miroir, avec aimantation sur la grille</li><li>Extrusion, rectification et fusion de quads, symétrie</li><li>Image de référence par vue, encombrement en tenons et en plaques</li><li>Vues pleine, fil de fer, BFC et facettes</li><li>Vérifications en continu : faces dégénérées ou gauches, jonctions en T, doublons, recouvrements, en-tête</li></ul>
+  </div>
+  <figure class="window reveal"><img src="assets/img/page/part.jpg" width="1600" height="1000" alt="L’éditeur de pièce de Tessera Studio" loading="lazy" decoding="async"></figure>
+</section>
+<section class="mode flip band" id="models">
+  <div class="text reveal">
+    <p class="tag blue">02 · Modèles</p>
+    <h2>Concevez brique<br>par brique.</h2>
+    <p>Toute la bibliothèque LDraw sous la main, et des pièces qui s’accrochent comme les vraies.</p>
+    <ul><li>Recherche de pièces, favoris, couleurs</li><li>Aimantation aux tenons, pose sur les pièces dessous, superpositions empêchées</li><li>Arbre du modèle, sous-modèles et étapes de montage</li><li>Construire avec votre stock de pièces (liste CSV)</li><li>Annuler et rétablir, tutoriels intégrés</li></ul>
+  </div>
+  <figure class="window reveal"><img src="assets/img/page/model.jpg" width="1600" height="1000" alt="L’éditeur de modèle avec un X-wing en briques" loading="lazy" decoding="async"></figure>
+</section>
+<section class="mode" id="review">
+  <div class="text reveal">
+    <p class="tag orange">03 · Revue</p>
+    <h2>Contrôlez avant<br>de partager.</h2>
+    <p>Le contrôle qualité relit le modèle, explique chaque problème et corrige en un clic ceux qui peuvent l’être.</p>
+    <ul><li>Revue visuelle : étapes pas à pas, groupes, filtres, arêtes et lignes conditionnelles</li><li>Pièces qui se chevauchent, isolées, mal emboîtées ou hors grille</li><li>Axes et pins décalés, tournés ou dans le mauvais trou</li><li>Références introuvables, couleurs inconnues ou jamais produites</li><li>Étapes vides, en-têtes incomplets, pièces non officielles</li><li>Rapport en JSON, CSV ou texte, liste des pièces (BOM)</li></ul><pre class="report"><code>Contrôle qualité — 42110-1.mpd
+<em>WARN</em> Étape vide  (rearaxle.ldr · l. 78) [fix]
+info Position hors grille  4519.dat  Δ0.35 LDU [fix]
+info Position hors grille  3713.dat  Δ0.35 LDU [fix]
+info Pièce isolée  6628.dat  Δ3.25 LDU
+…</code></pre>
+  </div>
+  <figure class="window reveal"><img src="assets/img/page/ui-viewer.jpg" width="1280" height="803" alt="Le mode Viewer de Tessera Studio" loading="lazy" decoding="async"></figure>
+</section>
+<section class="band decors" id="settings">
+  <div class="reveal"><p class="tag orange">Décors</p></div>
+  <div class="split reveal">
+    <h2>Un décor n’est pas<br>un fond d’écran.</h2>
+    <div><p>Chaque décor est une scène 3D complète : ciel, soleil, relief, eau, végétation, lumières. Et chacun a ses propres réglages, tous animables dans la timeline.</p>
+    <p class="strong">11 décors · 49 réglages rien que pour le Désert</p></div>
+  </div>
+  <img class="big reveal" src="assets/img/page/var-0.jpg" width="2560" height="1280" alt="Le Defender dans le désert" loading="lazy" decoding="async">
+  <h3>Le même décor, quelques curseurs plus loin</h3>
+  <div class="variants reveal"><button type="button" aria-pressed="true" data-src="assets/img/page/var-0.jpg"><img src="assets/img/page/var-0-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Le désert</b><small>réglages de départ</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-1.jpg"><img src="assets/img/page/var-1-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Fin de journée</b><small>soleil bas</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-2.jpg"><img src="assets/img/page/var-2-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Cirque rocheux</b><small>relief circulaire</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-3.jpg"><img src="assets/img/page/var-3-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Plaine ouverte</b><small>relief et cascades masqués</small></button><button type="button" aria-pressed="false" data-src="assets/img/page/var-4.jpg"><img src="assets/img/page/var-4-s.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><b>Grande cascade</b><small>sentier masqué</small></button></div>
+  <h3>Onze mondes de départ</h3>
+  <div class="thumbs reveal"><figure><img src="assets/img/page/decor-desert.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Désert</figcaption></figure><figure><img src="assets/img/page/decor-vallee-montagneuse.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Vallée</figcaption></figure><figure><img src="assets/img/page/decor-jungle.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Jungle</figcaption></figure><figure><img src="assets/img/page/decor-marecage.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Marécage</figcaption></figure><figure><img src="assets/img/page/decor-desert-toundra.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Toundra</figcaption></figure><figure><img src="assets/img/page/decor-desert-arctic.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Désert arctique</figcaption></figure><figure><img src="assets/img/page/decor-ocean-tropical.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Océan tropical</figcaption></figure><figure><img src="assets/img/page/decor-ocean-arctic.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Océan arctique</figcaption></figure><figure><img src="assets/img/page/decor-studio.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Studio photo</figcaption></figure><figure><img src="assets/img/page/decor-showroom.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Salle sombre</figcaption></figure><figure><img src="assets/img/page/decor-plateau.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><figcaption>Plateau</figcaption></figure></div>
+</section>
+
+<section class="mode" id="staging">
+  <div class="text reveal">
+    <p class="tag orange">04 · Mise en scène</p>
+    <h2>Plusieurs caméras,<br>une seule image.</h2>
+    <p>Placez des caméras de prise de vue, puis assemblez-les en compositions multi-vues.</p>
+    <ul><li>Diagonale, côte à côte, empilées, bandes, incrustation, grille</li><li>Formes, masques, bordures et calques, tous animables</li><li>Coupes et transitions : fondu, volet, iris, poussée</li><li>Caméras visant un point d’intérêt, une pièce ou le soleil</li><li>Profondeur de champ, écran partagé, stéréo</li></ul>
+  </div>
+  <figure class="window reveal"><img src="assets/img/page/compose.jpg" width="1600" height="1000" alt="Une composition en diagonale de deux caméras" loading="lazy" decoding="async"></figure>
+</section>
+<section class="wide band">
+  <div class="split reveal">
+    <div><p class="tag orange">Animation</p><h2>Du modèle au plan de cinéma.</h2></div>
+    <p>Une timeline à images clés : caméras, coupes, assemblage et éclaté du modèle, décor, lumières et compositions. Les formules animent ce que les clés ne font pas.</p>
+  </div>
+  <figure class="window reveal"><img src="assets/img/page/ui-anim.jpg" width="1728" height="1085" alt="La timeline de Tessera Studio" loading="lazy" decoding="async"></figure>
+</section>
+
+<section class="wide" id="export">
+  <div class="split reveal">
+    <div><p class="tag blue">05 · Images et vidéos</p><h2>Un rendu photoréaliste,<br>à la taille voulue.</h2></div>
+    <p>Ombres, reflets, ciels et lumières du décor, profondeur de champ. Une prise de vue, toutes les caméras d’un coup, une planche multi-angle ou une vidéo MP4.</p>
+  </div>
+  <div class="pair"><figure class="reveal"><img src="assets/img/page/export.jpg" width="1600" height="900" alt="Le Defender rendu dans la salle sombre" loading="lazy" decoding="async"></figure><figure class="reveal"><img src="assets/img/page/stereo.jpg" width="1600" height="900" alt="Le même modèle en anaglyphe" loading="lazy" decoding="async"></figure></div>
+  <p class="chips"><span>PNG</span><span>MP4</span><span>Planche multi-angle</span><span>Stéréo côte à côte, croisée ou anaglyphe</span><span>Modèle 3D en .glb et .obj</span></p>
+</section>
+
+<section class="band mode notice" id="instructions">
+  <div class="text reveal">
+    <p class="tag purple">06 · Notice</p>
+    <h2>Une notice à votre façon.</h2>
+    <p>Tirée des étapes du modèle, puis réglée page par page.</p>
+    <ul><li>Chaque vue : tourner l’image, pour une étape, les suivantes ou tout le chapitre</li><li>Contour des nouvelles pièces, flèches, pointillés, multiplicateurs, estompage de l’existant</li><li>Sous-assemblages, chapitres à couper ou à joindre, pages d’ouverture</li><li>Page de garde classique ou plein cadre, avec ou sans décor</li><li>Liste des pièces en grille ou en tableau, barres à l’échelle 1:1</li><li>Portrait ou paysage, export PDF ou PNG des pages choisies</li></ul>
+    <div class="figures"><div><b>407</b><span>étapes</span></div><div><b>27</b><span>chapitres</span></div><div><b>2 617</b><span>pièces</span></div></div>
+    <p class="small">Exemple : set 42110, calculé à partir du fichier LDraw.</p>
+  </div>
+  <div class="fan reveal" aria-hidden="true"><img src="assets/img/page/notice-chapter.jpg" width="520" height="736" alt="" loading="lazy" decoding="async"><img src="assets/img/page/notice-parts.jpg" width="520" height="736" alt="" loading="lazy" decoding="async"><img src="assets/img/page/notice-1.jpg" width="512" height="725" alt="" loading="lazy" decoding="async"><img src="assets/img/page/notice-step.jpg" width="520" height="736" alt="" loading="lazy" decoding="async"><img src="assets/img/page/notice-3.jpg" width="512" height="725" alt="" loading="lazy" decoding="async"></div>
+</section>
+
+<section class="cli" id="cli">
+  <div class="split reveal">
+    <div><p class="tag green">07 · Ligne de commande</p><h2>Tout un dossier,<br>en une commande.</h2></div>
+    <p>Sur ordinateur, les modèles se traitent sans ouvrir de fenêtre : à mettre dans vos scripts.</p>
+  </div>
+  <div class="commands">
+    <div class="reveal">
+      <h3>Une image</h3>
+      <p>À la taille voulue, sans ouvrir de fenêtre.</p>
+      <pre><code>tessera-studio shot car.mpd car.png \
+    --size 3840x2160</code></pre>
+    </div>
+    <div class="reveal">
+      <h3>Une vidéo</h3>
+      <p>Les plans et l’animation d’une scène, rendus en MP4.</p>
+      <pre><code>tessera-studio shot car.mpd car.png \
+    --scene scene.json \
+    --render-sequence --video car.mp4</code></pre>
+    </div>
+    <div class="reveal">
+      <h3>Les notices</h3>
+      <p>Un PDF par modèle, pour tout un dossier.</p>
+      <pre><code>for f in *.mpd; do
+  tessera-studio notice "$f" "${f%.mpd}.pdf"
+done</code></pre>
+    </div>
+    <div class="reveal">
+      <h3>Le contrôle qualité</h3>
+      <p>Le rapport en texte, JSON ou CSV.</p>
+      <pre><code>tessera-studio check car.mpd report.csv</code></pre>
+    </div>
+    <div class="reveal">
+      <h3>La liste des pièces</h3>
+      <p>Références, couleurs et quantités.</p>
+      <pre><code>tessera-studio bom car.mpd pieces.csv</code></pre>
+    </div>
+    <div class="reveal">
+      <h3>L’export 3D</h3>
+      <p>Le modèle en glTF binaire ou en OBJ.</p>
+      <pre><code>tessera-studio export car.mpd car.glb</code></pre>
+    </div>
+  </div>
+</section>
+<section class="auto band" id="ai">
+  <div class="medal reveal"><span><b>IA</b><em>Ready</em></span></div>
+  <div class="split reveal">
+    <div><p class="tag purple">08 · IA Ready</p><h2>Demandez<br>à votre IA.</h2></div>
+    <p>Sur ordinateur, votre IA travaille dans le studio, avec vous : elle règle le décor, place les caméras, anime, retouche le modèle, puis regarde le résultat.</p>
+  </div>
+  <div class="examples">
+    <figure class="reveal">
+      <p class="ask"><q>Recolore en noir et orange.</q></p>
+      <img src="assets/img/page/ai-recolor.jpg" width="1280" height="720" alt="Le Defender repeint en noir et orange" loading="lazy" decoding="async">
+      <figcaption>Le modèle repeint par l’IA.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <p class="ask"><q>Fais-moi un spot publicitaire voiture.</q></p>
+      <button type="button" class="video" data-video="1aOdbpzwGBM" aria-label="Lire la vidéo (YouTube)"><img src="assets/img/page/ai-spot.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></button>
+      <figcaption>Les plans réalisés par l’IA, à voir sur <a href="https://www.youtube.com/watch?v=1aOdbpzwGBM" rel="noopener" target="_blank">YouTube</a>.</figcaption>
+    </figure>
+  </div>
+  <div class="reveal can"><ul><li>Scène : décor, réglages, caméras, images clés, coupes</li><li>Modèle : chercher, poser, déplacer, colorier, organiser les étapes</li><li>Retour : captures, planches et séquences d’images</li><li>Local seulement, protégé par un jeton, lecture et écriture limitées aux dossiers que vous choisissez</li></ul></div>
+</section>
+<section class="mode" id="macos">
+  <div class="text reveal">
+    <p class="tag purple">09 · macOS</p>
+    <h2>Chez lui<br>dans le Finder.</h2>
+    <p>L’application macOS s’intègre aux fichiers que vous manipulez.</p>
+    <ul><li>Coup d’œil (barre d’espace) sur un <code>.mpd</code> ou un <code>.tsra</code> : image, pièces, étapes, caméras, animation</li><li>Double-clic pour ouvrir un modèle ou une composition</li><li>Icônes de documents et vignettes</li><li>L’archive <code>.tsra</code> réunit modèle, décor, caméras, animation et notice en un seul fichier</li></ul>
+  </div>
+  <figure class="window reveal"><img src="assets/img/page/quicklook.jpg" width="900" height="700" alt="Coup d’œil du Finder sur une composition Tessera" loading="lazy" decoding="async"></figure>
+</section>
+<section class="mode big band">
+  <div class="text reveal">
+    <p class="tag blue">Grands modèles</p>
+    <h2>Cinq millions<br>de triangles.</h2>
+    <p>Le même modèle, au même cadrage : son rendu, puis chaque triangle d’une couleur. Glissez pour comparer.</p>
+    <div class="figures"><span><b>12 012</b><small>pièces</small></span><span><b>5 057 808</b><small>triangles</small></span><span><b>471</b><small>sous-ensembles</small></span></div>
+  </div>
+  <figure class="compare reveal"><img src="assets/img/page/big.jpg" width="1040" height="1360" alt="Une grande basilique en briques" loading="lazy" decoding="async"><img class="top" src="assets/img/page/big-facets.jpg" width="1040" height="1360" alt="La même basilique, une couleur par triangle" loading="lazy" decoding="async"><input type="range" min="0" max="100" value="50" aria-label="Comparer le rendu et les facettes"></figure>
+</section>
+
+<section class="mode embed" id="embed">
+  <div class="text reveal">
+    <p class="tag blue">Intégrer</p>
+    <h2>Votre modèle dans<br>votre page web.</h2>
+    <p>Le viewer seul, sans l’éditeur : une balise HTML et une API JavaScript.</p>
+    <pre><code>&lt;script type="module" src="tessera-viewer.js"&gt;
+&lt;/script&gt;
+&lt;tessera-viewer src="42110.mpd"
+                stage="desert"&gt;
+&lt;/tessera-viewer&gt;
+<em>viewer.setStage('showroom')</em></code></pre>
+  </div>
+  <figure class="reveal"><img src="assets/img/page/dark.jpg" width="1600" height="900" alt="Le Defender dans la salle sombre" loading="lazy" decoding="async"></figure>
+</section>
+
+<section class="final reveal">
+  <div><h2>Ouvrez votre premier modèle.</h2><p>Dans le navigateur, ou avec l’application de bureau. Bientôt disponible.</p></div>
+  <button type="button" id="back-up">Explorer la scène</button>
+</section>
+
+<footer>
+  <a class="brand" href="#"><img src="assets/img/logo.png" alt=""><b>Tessera</b></a>
+  <div class="marks">
+    <p>LEGO® est une marque du groupe LEGO, qui ne parraine, n’autorise ni n’approuve ce projet.</p>
+    <p>LDraw™ est une marque détenue et concédée par la succession Jessiman.</p>
+    <p>Land Rover et Defender sont des marques de leurs propriétaires.</p>
+  </div>
+  <a href="credits.html">Crédits et marques</a>
+</footer>
+</div>
+
 <script type="module" src="assets/js/site.js"></script>
 <script type="module" src="assets/js/phone.js"></script>
+<script type="module" src="assets/js/page.js"></script>
 </body>
 </html>

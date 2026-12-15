@@ -136,6 +136,7 @@ let flyTimer = 0, fullTimer = 0, menuTimer = 0, leaving = false;
 const MENU_AFTER = 4500; // ms : d'abord la scène seule
 
 function goInside() {
+  scrollTo({ top: 0, behavior: 'instant' }); // la scène prend tout l'écran, la page en dessous s'efface
   stage.classList.add('inside');
   dock.inert = false;
   enter.disabled = true;
@@ -539,6 +540,14 @@ $('stages').replaceChildren(...STAGES.map(([name, label]) => {
   return b;
 }));
 
+// La 3D ne démarre que la scène à l'écran : son chargement bloque la page, et une page rechargée plus bas
+// (`#parts`) resterait noire en remontant. Après `load`, la position de défilement est rétablie.
+addEventListener('load', () => setTimeout(() => new IntersectionObserver(([e], seen) => {
+  if (e.intersectionRatio < 0.9) return;
+  seen.disconnect();
+  // l'image d'accueil est d'abord peinte
+  requestAnimationFrame(() => requestAnimationFrame(() => import('../viewer/tessera-viewer.js')));
+}, { threshold: 0.9 }).observe(stage), 100));
 boot().then(buildControls).catch((e) => { hint.textContent = String(e.message ?? e); console.error(e); });
 
 // Pour essayer sur un appareil : `?quality=balanced|eco` allège le rendu, `?stats` montre le moteur et la cadence.
