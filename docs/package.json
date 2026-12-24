@@ -10,6 +10,6 @@
  "dependencies": {
   "@astrojs/starlight": "^0.37.7",
   "astro": "^5.15.9",
-  "@tessera/docs-theme": "github:tessera-bricks/tessera-docs-theme#v0.1.0"
+  "@tessera/docs-theme": "github:tessera-bricks/tessera-docs-theme#v0.1.1"
  }
 }
