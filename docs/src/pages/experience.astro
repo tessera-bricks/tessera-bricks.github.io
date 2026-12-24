@@ -1,0 +1,343 @@
+---
+// L'expérience Tessera, en plein cadre : le vrai viewer derrière, un bloc par étape.
+// Le bloc de l'étape finie sort par la gauche, le suivant entre par la droite.
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tessera · L’expérience</title>
+  <link rel="icon" href="/docs/favicon.png" />
+</head>
+<body>
+  <header>
+    <a class="logo" href="/docs/"><i></i>tessera</a>
+    <nav><a href="/docs/" data-t="docs">Docs</a><a href="?lang=en" class="lang">EN</a><a href="/docs/" class="close" aria-label="Fermer">✕</a></nav>
+  </header>
+
+  <main id="panels"></main>
+
+  <aside id="logs" aria-live="off">
+    <section class="panel" hidden>
+      <div class="head"><strong></strong><button type="button" class="clear"></button></div>
+      <div class="rows"></div>
+    </section>
+    <button type="button" class="toggle" aria-expanded="false"><b>{ }</b><span></span><i>0</i></button>
+  </aside>
+
+  <footer>
+    <button type="button" class="arrow" id="prev" aria-label="Précédent">‹</button>
+    <ol id="frise"></ol>
+    <button type="button" class="arrow primary" id="next" aria-label="Suivant">›</button>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  :root { --bg: #10141c; --panel: #161a21; --plan: #8fb0ff; --acc: #f28a1f; --txt: #e8ecf4; --mut: #8b95a8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--txt); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  /* deux écrans empilés, le viewer des pièces et celui du décor : on fond de l'un à l'autre */
+  .screen { position: fixed; inset: 0; opacity: 0; pointer-events: none; transition: opacity .6s; }
+  .screen.on { opacity: 1; pointer-events: auto; }
+  .screen tessera-viewer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .still { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; }
+  .still[hidden], .drop[hidden], .replay[hidden] { display: none; }
+  .gizmos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .gizmos polyline { fill: none; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+  .gizmos .cam.on { stroke: #ff9d2e; stroke-width: 2.5; }
+  .gizmos .path { stroke: #ff9d2e; stroke-dasharray: 6 5; }
+  .gizmos circle { fill: #14161a; stroke: #fff; stroke-width: 1.5; }
+  .gizmos circle.on { fill: #ff9d2e; }
+  .gizmos text { fill: #fff; font: 600 11px sans-serif; text-anchor: middle; dominant-baseline: central; }
+  a { color: inherit; text-decoration: none; }
+  header { position: fixed; inset: 0 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px;
+    background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--plan) 18%, transparent); backdrop-filter: blur(6px); z-index: 5; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; }
+  .logo i { width: 24px; height: 24px; border-radius: 5px; background: var(--acc); }
+  nav { display: flex; align-items: center; gap: 20px; color: var(--mut); font-size: 14px; }
+  nav a:hover { color: var(--txt); }
+  nav .close { border: 1px solid color-mix(in srgb, var(--plan) 40%, transparent); border-radius: 8px; padding: 3px 11px; }
+
+  /* les blocs : tous au même endroit, seul celui de l'étape courante est visible */
+  #panels { position: fixed; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+  .bloc { position: absolute; left: 64px; top: 100px; width: 440px; max-height: calc(100vh - 230px); overflow: auto; pointer-events: auto;
+    background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid color-mix(in srgb, var(--plan) 22%, transparent); border-radius: 18px;
+    padding: 24px 28px 28px; box-shadow: 0 20px 60px #0008; transform: translateX(0); transition: transform .55s cubic-bezier(.65, 0, .25, 1), opacity .55s; }
+  .bloc::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--acc); border-radius: 18px 0 0 18px; }
+  .bloc.right { transform: translateX(calc(100vw)); opacity: 0; pointer-events: none; }
+  .bloc.left { transform: translateX(calc(-100% - 100px)); opacity: 0; pointer-events: none; }
+  .bloc.instant { transition: none; }
+  .eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, transparent); border-radius: 13px; padding: 4px 14px; }
+  .bloc h2 { margin: 14px 0 8px; font-size: 28px; line-height: 1.15; }
+  .bloc p { margin: 0 0 14px; color: var(--mut); }
+  /* la lecture : le même contenu que la démonstration du format LDraw */
+  .banner { display: flex; align-items: baseline; gap: .7rem; padding: 8px 12px; background: #0c0f15; border-bottom: 2px solid var(--acc); border-radius: 8px 8px 0 0; }
+  .banner strong { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; color: #ffd3a3; }
+  .banner span { font-size: 13px; }
+  .banner code { margin-left: auto; font: 12px ui-monospace, Menlo, monospace; color: var(--mut); }
+  .lines { height: 9.5rem; margin: 0 0 8px; padding: 8px 12px; overflow: auto; background: #0c0f15; border-radius: 0 0 8px 8px; font: 12px/1.55 ui-monospace, Menlo, monospace; color: #c3cbda; }
+  .lines span { display: block; white-space: pre; }
+  .lines .note { color: var(--mut); }
+  .lines .last { color: #ffd3a3; }
+  .bar { display: flex; gap: .4rem; align-items: center; }
+  .bar button, .chapter, .replay { font: inherit; font-size: 14px; background: none; border: 0; color: var(--mut); cursor: pointer; padding: 2px 6px; }
+  .bar button:hover, .chapter:hover { color: var(--txt); }
+  .count { min-width: 4.5rem; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--mut); }
+  .replay { margin-left: auto; color: var(--acc); font-weight: 600; }
+  .track { display: flex; gap: .9rem; margin: 2px 0 14px; }
+  .part { flex-basis: 0; min-width: max-content; }
+  .chapter { padding: 0; font-size: 13px; }
+  .chapter.on { color: var(--txt); }
+  .dots { display: flex; justify-content: space-between; align-items: center; height: 14px; }
+  .dot { flex: 1; height: 14px; padding: 0; border: 0; cursor: pointer; background: radial-gradient(circle, #5b6578 2.5px, transparent 3px); }
+  .dot:hover { background: radial-gradient(circle, var(--txt) 3.5px, transparent 4px); }
+  .dot.done { background: radial-gradient(circle, var(--acc) 2.5px, transparent 3px); }
+  .dot.now { position: relative; background: none; }
+  .dot.now::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; transform: translate(-50%, -50%); border-radius: 50%; background: #ffd3a3; pointer-events: none; }
+  .go { display: inline-block; font: inherit; font-weight: 700; color: var(--bg); background: var(--acc); border: 0; border-radius: 10px; padding: 9px 20px; cursor: pointer; float: right; }
+  /* les appels JS faits sur le viewer */
+  #logs { position: fixed; right: 24px; bottom: 28px; z-index: 6; font: 12px/1.45 ui-monospace, Menlo, monospace; }
+  #logs .toggle { display: flex; align-items: center; gap: 8px; margin-left: auto; font: inherit; color: var(--txt); cursor: pointer;
+    background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid color-mix(in srgb, var(--plan) 25%, transparent); border-radius: 18px; padding: 7px 14px; }
+  #logs .toggle b { color: var(--acc); }
+  #logs .toggle i { font-style: normal; color: var(--mut); min-width: 1.5em; text-align: right; }
+  #logs .toggle:hover { border-color: var(--plan); }
+  #logs .panel { position: absolute; right: 0; bottom: 84px; width: min(420px, calc(100vw - 48px)); height: 280px; display: flex; flex-direction: column;
+    background: color-mix(in srgb, var(--panel) 96%, transparent); border: 1px solid color-mix(in srgb, var(--plan) 25%, transparent); border-radius: 14px; box-shadow: 0 20px 60px #0008; overflow: hidden; }
+  #logs .panel[hidden] { display: none; }
+  #logs .head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 2px solid var(--acc); background: #0c0f15; }
+  #logs .head strong { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #ffd3a3; }
+  #logs .clear { font: inherit; font-size: 11px; color: var(--mut); background: none; border: 0; cursor: pointer; }
+  #logs .clear:hover { color: var(--txt); }
+  #logs .rows { flex: 1; overflow: auto; padding: 8px 12px; background: #0c0f15; color: #c3cbda; }
+  #logs .row { white-space: pre-wrap; word-break: break-all; }
+  #logs .row.fresh { color: #ffd3a3; }
+  #logs .row em { font-style: normal; color: var(--mut); }
+  #logs .row small { color: var(--acc); }
+  @media (max-width: 760px) { #logs { display: none; } }
+
+  /* la frise du bas */
+  footer { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; z-index: 5; }
+  #frise { display: flex; align-items: flex-start; list-style: none; margin: 0; padding: 14px 20px 28px; background: color-mix(in srgb, var(--panel) 94%, transparent);
+    border: 1px solid color-mix(in srgb, var(--plan) 25%, transparent); border-radius: 32px; }
+  #frise li { position: relative; width: 170px; display: flex; flex-direction: column; align-items: center; }
+  #frise li:not(:last-child)::before { content: ''; position: absolute; left: 50%; top: 14px; width: 100%; height: 2px; background: color-mix(in srgb, var(--plan) 25%, transparent); }
+  #frise li.done:not(:last-child)::before { background: var(--acc); }
+  #frise button { position: relative; z-index: 1; width: 30px; height: 30px; border-radius: 50%; font: 700 14px/1 inherit; color: var(--mut); background: var(--bg); border: 1px solid color-mix(in srgb, var(--plan) 40%, transparent); cursor: pointer; }
+  #frise li.done button, #frise li.on button { background: var(--acc); border-color: var(--acc); color: var(--bg); }
+  #frise span { position: absolute; top: 38px; left: 50%; translate: -50% 0; width: 180px; text-align: center; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .3s; white-space: nowrap; }
+  #frise li.on span { opacity: 1; }
+  .arrow { width: 36px; height: 36px; border-radius: 50%; font-size: 24px; line-height: 1; color: var(--txt); background: var(--bg); border: 1px solid color-mix(in srgb, var(--plan) 40%, transparent); cursor: pointer; padding: 0 0 3px; align-self: flex-start; margin-top: 14px; }
+  .arrow.primary { background: var(--acc); border-color: var(--acc); color: var(--bg); }
+  .arrow:disabled { opacity: .35; cursor: default; }
+
+  @media (max-width: 760px) {
+    .bloc { left: 16px; right: 16px; width: auto; top: auto; bottom: 130px; max-height: 48vh; }
+    #frise { padding: 12px 18px 26px; } #frise li { width: 64px; } header { padding: 0 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bloc { transition: none; } }
+</style>
+
+<script>
+  import { start, type Remote } from '../lib/showcase';
+
+  const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fr';
+  const T = (fr: string, en: string) => (lang === 'en' ? en : fr);
+  document.documentElement.lang = lang;
+  if (lang === 'en') {
+    (document.querySelector('.lang') as HTMLAnchorElement).textContent = 'FR';
+    (document.querySelector('.lang') as HTMLAnchorElement).href = '?lang=fr';
+  }
+
+  // ---- le journal des appels JS : ce que la page demande au viewer, en direct ----
+  const logs = document.getElementById('logs')!;
+  const toggle = logs.querySelector('.toggle') as HTMLButtonElement;
+  const panelLogs = logs.querySelector('.panel') as HTMLElement;
+  const rows = logs.querySelector('.rows') as HTMLElement;
+  (logs.querySelector('.head strong') as HTMLElement).textContent = T('Appels JS sur le viewer', 'JS calls on the viewer');
+  (logs.querySelector('.clear') as HTMLElement).textContent = T('Effacer', 'Clear');
+  (toggle.querySelector('span') as HTMLElement).textContent = T('Appels JS', 'JS calls');
+  const count = toggle.querySelector('i') as HTMLElement;
+  toggle.onclick = () => { panelLogs.hidden = !panelLogs.hidden; toggle.setAttribute('aria-expanded', String(!panelLogs.hidden)); rows.scrollTop = rows.scrollHeight; };
+  if (new URLSearchParams(location.search).has('logs')) toggle.click(); // ?logs : journal ouvert
+  (logs.querySelector('.clear') as HTMLElement).onclick = () => { rows.replaceChildren(); total = 0; count.textContent = '0'; last = null; };
+  let total = 0, last: { name: string; el: HTMLElement; n: number } | null = null, painting = false;
+  const fmt = (v: unknown): string => {
+    if (typeof v === 'string') return v.length > 36 ? `'${v.slice(0, 32).replace(/\n/g, ' ')}…' /* ${v.length} car. */` : `'${v}'`;
+    if (v && typeof v === 'object') { const j = JSON.stringify(v, (_, x) => (typeof x === 'number' ? Math.round(x * 100) / 100 : x)).replace(/"(\w+)":/g, '$1: '); return j.length > 90 ? j.slice(0, 87) + '…}' : j; }
+    return String(v);
+  };
+  /** Une ligne par appel ; les appels qui se répètent (la caméra, à chaque image) se regroupent sur la même ligne. */
+  function note(target: string, name: string, args: unknown[]) {
+    const text = `${target}.${name}(${args.map(fmt).join(', ')})`;
+    total++;
+    if (last && last.name === target + name) { last.n++; last.el.innerHTML = ''; last.el.append(text); last.el.insertAdjacentHTML('beforeend', ` <small>×${last.n}</small>`); }
+    else {
+      const el = document.createElement('div'); el.className = 'row fresh'; el.textContent = text;
+      rows.querySelector('.fresh')?.classList.remove('fresh');
+      rows.append(el); last = { name: target + name, el, n: 1 };
+      while (rows.children.length > 150) rows.firstElementChild!.remove();
+    }
+    if (!painting) {
+      painting = true;
+      requestAnimationFrame(() => { painting = false; count.textContent = String(total); if (!panelLogs.hidden) rows.scrollTop = rows.scrollHeight; });
+    }
+  }
+  /** Les méthodes de l'élément, puis celles du moteur dessous, passent par le journal. */
+  function spy(viewer: any) {
+    for (const name of ['setCamera', 'reframe', 'setStage', 'setStep', 'setEdges', 'lookThrough', 'loadScene', 'addShotCamera', 'play', 'pause', 'seek']) {
+      const original = viewer[name];
+      if (typeof original === 'function') viewer[name] = (...args: unknown[]) => { note('viewer', name, args); return original.apply(viewer, args); };
+    }
+    viewer.whenReady().then(() => {
+      const raw = viewer.viewer;
+      for (const name of ['load_model', 'load_stage']) {
+        const original = raw?.[name];
+        if (typeof original === 'function') raw[name] = (...args: unknown[]) => { note('raw', name, args); return original.apply(raw, args); };
+      }
+    }, () => {});
+  }
+
+  const loader = document.createElement('script');
+  loader.type = 'module';
+  loader.src = '/runtime/viewer/tessera-viewer.js';
+  document.head.append(loader);
+
+  // ---- les écrans : le viewer des pièces (démarre tout de suite) et celui du décor (à la première visite) ----
+  const gl = new URLSearchParams(location.search).get('backend') === 'gl' ? ' backend="gl"' : ''; // ?backend=gl : WebGL, sans WebGPU
+  const SCREENS = {
+    parts: '<tessera-viewer' + gl + ' src="/docs/exemples/quatre-briques.ldr" ldraw="/docs/ldraw" manifest="/docs/ldraw/ldraw-files.txt"></tessera-viewer>',
+    scene: '<tessera-viewer' + gl + ' src="/runtime/model/defender.mpd" ldraw="/runtime/model/ldraw" edges="false"></tessera-viewer>',
+  };
+  const screens: Partial<Record<keyof typeof SCREENS, HTMLElement>> = {};
+  const screenFor = (kind: keyof typeof SCREENS) => {
+    if (!screens[kind]) {
+      const el = document.createElement('div');
+      el.className = 'screen';
+      el.innerHTML = SCREENS[kind] + '<img class="still" alt="" hidden /><svg class="gizmos" aria-hidden="true"></svg><div class="drop" hidden></div>';
+      // toucher la vue reprend la main : la lecture s'arrête, on explore
+      el.addEventListener('pointerdown', () => { cancelStart(); engines[current]?.then((r) => r.pause()); });
+      document.body.prepend(el);
+      spy(el.querySelector('tessera-viewer'));
+      screens[kind] = el;
+    }
+    return screens[kind]!;
+  };
+
+  // ---- les grandes étapes : un chapitre de la démonstration, ou deux ----
+  const NAMES: Record<string, string> = {
+    part: T('Pièce', 'Part'), model: T('Modèle', 'Model'), mpd: T('Assemblage', 'Assembly'),
+    stage: T('Décor', 'Setting'), camera: T('Caméra', 'Camera'), keys: 'Interpolation', shot: T('Rendu', 'Shot'),
+  };
+  const STEPS = [
+    { name: T('Dessiner une pièce', 'Draw a part'), title: T('Dessinez une pièce', 'Draw a part'), screen: 'parts', scene: false, chapters: ['part'],
+      text: T('Une pièce est un fichier texte .dat : une ligne, une forme. Regardez-la se dessiner.', 'A brick part is a .dat text file: one line, one shape. Watch it being drawn.') },
+    { name: T('Assembler un modèle', 'Build a model'), title: T('Assemblez un modèle', 'Build a model'), screen: 'parts', scene: false, chapters: ['model', 'mpd'],
+      text: T('Un modèle appelle des pièces, une ligne par brique. .ldr : un modèle. .mpd : plusieurs, dans un seul fichier.', 'A model calls parts, one line per brick. .ldr: one model. .mpd: several, in a single file.') },
+    { name: T('Poser le décor', 'Set the scene'), title: T('Posez le décor', 'Set the scene'), screen: 'scene', scene: true, chapters: ['stage'],
+      text: T('Ciel, sol, montagnes, lumière : le décor se règle et s’enregistre dans stage.json.', 'Sky, ground, mountains, light: the setting is tuned and saved in stage.json.') },
+    { name: T('Placer la caméra', 'Place the camera'), title: T('Placez la caméra', 'Place the camera'), screen: 'scene', scene: true, chapters: ['camera', 'keys', 'shot'], last: true,
+      text: T('Réglez la caméra, posez des points, et le viewer joue la séquence.', 'Set the camera, add points, and the viewer plays the sequence.') },
+  ];
+
+  // ---- les blocs ----
+  const panels = document.getElementById('panels')!;
+  const frise = document.getElementById('frise')!;
+  const prev = document.getElementById('prev') as HTMLButtonElement;
+  const next = document.getElementById('next') as HTMLButtonElement;
+  const els: HTMLElement[] = [];
+  const engines: (Promise<Remote> | undefined)[] = [];
+
+  STEPS.forEach((s, i) => {
+    const el = document.createElement('section');
+    el.className = 'bloc right instant';
+    el.dataset.chapters = s.chapters.join();
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<span class="eyebrow">${T('ÉTAPE', 'STEP')} ${i + 1} / ${STEPS.length}</span><h2></h2><p></p>
+      <div class="banner"><strong></strong><span></span><code></code></div>
+      <pre class="lines"></pre>
+      <div class="bar">
+        <button type="button" class="play">❚❚</button>
+        <button type="button" class="prev" aria-label="${T('Étape précédente', 'Previous step')}">◀</button>
+        <span class="count"></span>
+        <button type="button" class="next" aria-label="${T('Étape suivante', 'Next step')}">▶|</button>
+        <button type="button" class="replay" hidden>↺ ${T('Rejouer', 'Replay')}</button>
+      </div>
+      <div class="track">${s.chapters.map((c, k) => `<div class="part"><button type="button" class="chapter" data-i="${k}">${k + 1}. ${NAMES[c]}</button><div class="dots"></div></div>`).join('')}</div>`;
+    (el.querySelector('h2') as HTMLElement).textContent = s.title;
+    (el.querySelector('p') as HTMLElement).textContent = s.text;
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'go';
+    if (s.last) { go.textContent = T('Ouvrir le Studio', 'Open the Studio'); go.onclick = () => { location.href = '/docs/demarrer/installation/'; }; }
+    else { go.textContent = T('Suivant →', 'Next →'); go.onclick = () => show(i + 1); }
+    el.append(go);
+    panels.append(el); els.push(el);
+
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button">${i + 1}</button><span></span>`;
+    (li.querySelector('span') as HTMLElement).textContent = s.name;
+    (li.querySelector('button') as HTMLElement).onclick = () => show(i);
+    frise.append(li);
+  });
+  const dots = Array.from(frise.children) as HTMLElement[];
+
+  // la lecture ne part qu'une fois la fenêtre au premier plan, avec le focus, et après une seconde et demie de calme
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const attentive = () => document.hasFocus() && document.visibilityState === 'visible';
+  async function settled() {
+    for (;;) {
+      if (attentive()) { await sleep(1500); if (attentive()) return; continue; }
+      await new Promise<void>((done) => {
+        const wake = () => { removeEventListener('focus', wake); document.removeEventListener('visibilitychange', wake); done(); };
+        addEventListener('focus', wake); document.addEventListener('visibilitychange', wake);
+      });
+    }
+  }
+  // un geste de l'utilisateur annule un départ en attente
+  let waiting = 0;
+  const cancelStart = () => { waiting++; };
+
+  async function play(i: number) {
+    await customElements.whenDefined('tessera-viewer');
+    const s = STEPS[i], screen = screenFor(s.screen as keyof typeof SCREENS);
+    (Object.values(screens) as HTMLElement[]).forEach((e) => e.classList.toggle('on', e === screen));
+    const mine = ++waiting;
+    engines[i] ??= start(els[i], { viewer: screen.querySelector('tessera-viewer'), screen, scene: s.scene, keys: false, clickNext: false, autoplay: false, hold: true });
+    const remote = await engines[i]!;
+    if (new URLSearchParams(location.search).has('demo')) return; // ?demo=12 : ouvrir à la douzième seconde, en pause
+    remote.rewind(); // l'étape s'affiche à l'arrêt, puis la lecture démarre d'elle-même
+    await settled();
+    if (mine === waiting && current === i) remote.restart();
+  }
+
+  let current = -1, token = 0;
+  async function show(i: number) {
+    if (i < 0 || i >= STEPS.length || i === current) return;
+    const from = current, forward = i > from;
+    // le bloc qui part : vers la gauche en avançant, vers la droite en revenant
+    if (from >= 0) {
+      els[from].classList.remove('instant'); els[from].classList.add(forward ? 'left' : 'right'); els[from].setAttribute('aria-hidden', 'true');
+      engines[from]?.then((r) => r.pause());
+    }
+    // le bloc qui arrive : placé de l'autre côté, sans transition, puis amené
+    const el = els[i];
+    el.classList.add('instant'); el.classList.remove('left', 'right'); el.classList.add(forward ? 'right' : 'left');
+    void el.offsetWidth;
+    el.classList.remove('instant', 'left', 'right'); el.setAttribute('aria-hidden', 'false');
+    current = i;
+    dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('done', k < i); });
+    prev.disabled = i === 0; next.disabled = i === STEPS.length - 1;
+    const mine = ++token;
+    if (mine === token) await play(i);
+  }
+  prev.onclick = () => show(current - 1);
+  next.onclick = () => show(current + 1);
+  // les flèches du clavier parcourent les étapes de la lecture, comme sur la page du format
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    cancelStart();
+    engines[current]?.then((r) => r.go(e.key === 'ArrowLeft' ? -1 : 1));
+  });
+  show(Math.min(Math.max((+(new URLSearchParams(location.search).get('step') ?? 1) || 1) - 1, 0), STEPS.length - 1));
+</script>

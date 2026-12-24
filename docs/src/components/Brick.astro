@@ -1,0 +1,73 @@
+---
+// Un viewer qui tourne tout seul. Créé quand il approche de l'écran ; la souris arrête la rotation.
+interface Props { src: string; label: string; pitch?: number; yaw?: number; speed?: number; composition?: string }
+const { src, label, pitch = 28, yaw = 35, speed = 18, composition } = Astro.props;
+const en = Astro.currentLocale === 'en';
+---
+<figure class="brick not-content" data-src={src} data-pitch={pitch} data-yaw={yaw} data-speed={speed} data-composition={composition}>
+  <div class:list={["view", { wide: composition }]}></div>
+  <figcaption><span>{label}</span><button type="button" aria-pressed="true">{en ? 'Rotation' : 'Rotation'}</button></figcaption>
+</figure>
+<script>
+  const script = document.createElement('script');
+  script.type = 'module';
+  script.src = '/runtime/viewer/tessera-viewer.js';
+  document.head.append(script);
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function start(box: HTMLElement) {
+    const viewer = document.createElement('tessera-viewer') as any;
+    const set = { src: box.dataset.src!, ldraw: '/docs/ldraw', manifest: '/docs/ldraw/ldraw-files.txt' };
+    for (const [k, v] of Object.entries(set)) viewer.setAttribute(k, v);
+    const button = box.querySelector('button')!;
+    let spin = !calm, visible = true, yaw = +box.dataset.yaw!, last = 0;
+    // la boucle ne tourne que si la brique est à l'écran et doit tourner
+    let pending = false, turn: ((now: number) => Promise<void>) | null = null;
+    const wake = () => {
+      if (pending || !turn || !spin || !visible) return;
+      pending = true; last = performance.now(); requestAnimationFrame(turn);
+    };
+    const toggle = (on: boolean) => { spin = on; button.setAttribute('aria-pressed', String(on)); wake(); };
+    toggle(spin);
+    button.onclick = () => toggle(!spin);
+    viewer.addEventListener('pointerdown', () => toggle(false));
+    new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; wake(); }).observe(box);
+    viewer.addEventListener('tessera-ready', async () => {
+      await viewer.setCamera({ yaw, pitch: +box.dataset.pitch! });
+      if (box.dataset.composition) {
+        // la vue libre n'occupe qu'une partie de la largeur : on recule
+        const { distance } = await viewer.getCamera();
+        await viewer.setCamera({ distance: distance * 1.25 });
+        await viewer.lookComposition(box.dataset.composition);
+      }
+      turn = async (now: number) => {
+        pending = false;
+        if (!spin || !visible) return;
+        const dt = Math.max(0, Math.min(now - last, 100)) / 1000;
+        last = now;
+        yaw = (yaw + dt * +box.dataset.speed!) % 360;
+        await viewer.setCamera({ yaw });
+        if (!pending) { pending = true; requestAnimationFrame(turn!); }
+      };
+      wake();
+    }, { once: true });
+    box.querySelector('.view')!.append(viewer);
+  }
+
+  customElements.whenDefined('tessera-viewer').then(() => {
+    const near = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { near.unobserve(e.target); start(e.target as HTMLElement); }
+    }, { rootMargin: '200px' });
+    document.querySelectorAll('.brick').forEach((box) => near.observe(box));
+  });
+</script>
+<style>
+  .brick { margin: 0; border: 1px solid var(--sl-color-gray-5); border-radius: 8px; overflow: hidden; }
+  .view { height: 300px; background: #14161a; }
+  .view.wide { height: auto; aspect-ratio: 16 / 9; }
+  .view :global(tessera-viewer) { width: 100%; height: 100%; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .4rem .7rem; font-size: var(--sl-text-sm); }
+  button { background: none; color: var(--sl-color-gray-3); border: 1px solid var(--sl-color-gray-5); border-radius: 4px; padding: 0 .5rem; cursor: pointer; }
+  button[aria-pressed='true'] { color: var(--sl-color-accent-high); border-color: var(--sl-color-accent); }
+</style>

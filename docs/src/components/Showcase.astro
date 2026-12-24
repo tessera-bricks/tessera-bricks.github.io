@@ -1,0 +1,92 @@
+---
+// La démonstration, par chapitres. Fichiers LDraw : part (.dat), model (.ldr), mpd. Composition .tsra : add, stage, camera, keys, shot.
+// Tout est calculé à partir du temps écoulé : lecture, pause et chapitres sont le même mécanisme.
+const en = Astro.currentLocale === 'en';
+interface Props { chapters?: ('part' | 'model' | 'mpd' | 'add' | 'stage' | 'camera' | 'keys' | 'shot')[] }
+const { chapters = ['add', 'stage', 'camera', 'keys', 'shot'] } = Astro.props;
+const scene = chapters.includes('add'); // la composition montre le Defender, déjà publié sur le site
+const label = {
+  part: en ? 'Part' : 'Pièce', model: en ? 'Model' : 'Modèle', mpd: en ? 'Assembly' : 'Assemblage',
+  add: en ? 'Model' : 'Modèle', stage: en ? 'Setting' : 'Décor', camera: en ? 'Camera' : 'Caméra', keys: 'Interpolation',
+  shot: en ? 'Shot' : 'Rendu',
+};
+const names = chapters.map((id) => label[id]);
+---
+<div class="show not-content" data-chapters={chapters.join()}>
+  <div class="banner"><strong></strong><span></span><code></code></div>
+  <div class="screen">
+    {scene
+      ? <tessera-viewer src="/runtime/model/defender.mpd" ldraw="/runtime/model/ldraw" interactive="false" edges="false"></tessera-viewer>
+      : <tessera-viewer src="/docs/exemples/quatre-briques.ldr" ldraw="/docs/ldraw" manifest="/docs/ldraw/ldraw-files.txt" interactive="false"></tessera-viewer>}
+    <img class="still" alt="" hidden />
+    <svg class="gizmos" aria-hidden="true"></svg>
+    <button type="button" class="replay" aria-label={en ? 'Play' : 'Lecture'} hidden>▶</button>
+    <div class="drop" hidden><strong>defender.mpd</strong><span>{en ? 'Drop a model here' : 'Glissez un modèle ici'}</span></div>
+  </div>
+  <pre class="lines"></pre>
+  <div class="bar">
+    <button type="button" class="play">❚❚</button>
+    <button type="button" class="prev" aria-label={en ? 'Previous step' : 'Étape précédente'}>◀</button>
+    <span class="count"></span>
+    <button type="button" class="next" aria-label={en ? 'Next step' : 'Étape suivante'}>▶|</button>
+    </div>
+  <div class="track">
+    {names.map((n, i) => <div class="part"><button type="button" class="chapter" data-i={i}>{i + 1}. {n}</button><div class="dots"></div></div>)}
+  </div>
+</div>
+<script>
+  import { start } from '../lib/showcase';
+
+  const script = document.createElement('script');
+  script.type = 'module';
+  script.src = '/runtime/viewer/tessera-viewer.js';
+  document.head.append(script);
+
+  customElements.whenDefined('tessera-viewer').then(() => document.querySelectorAll<HTMLElement>('.show').forEach((box) => start(box)));
+</script>
+<style>
+  .show { border: 1px solid var(--sl-color-gray-5); border-radius: 8px; overflow: hidden; margin-bottom: 2rem; }
+  .screen { position: relative; aspect-ratio: 16 / 9; }
+  tessera-viewer { width: 100%; height: 100%; }
+  .drop { z-index: 1; position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .3rem; background: #14161a;
+    outline: 2px dashed var(--sl-color-gray-4); outline-offset: -14px; }
+  .drop[hidden] { display: none; }
+  .replay { position: absolute; z-index: 2; inset: 0; margin: auto; width: 4.5rem; height: 4.5rem; border-radius: 50%;
+    background: rgb(20 22 26 / .75); color: var(--sl-color-accent-high); font-size: 1.6rem; }
+  .replay[hidden] { display: none; }
+  .still { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; }
+  .still[hidden] { display: none; }
+  .gizmos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .gizmos :global(polyline) { fill: none; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+  .gizmos :global(.cam.on) { stroke: #ff9d2e; stroke-width: 2.5; }
+  .gizmos :global(.path) { stroke: #ff9d2e; stroke-dasharray: 6 5; }
+  .gizmos :global(circle) { fill: #14161a; stroke: #fff; stroke-width: 1.5; }
+  .gizmos :global(circle.on) { fill: #ff9d2e; }
+  .gizmos :global(text) { fill: #fff; font: 600 11px sans-serif; text-anchor: middle; dominant-baseline: central; }
+  .drop strong { color: var(--sl-color-accent-high); }
+  .banner { display: flex; align-items: baseline; gap: .8rem; padding: .5rem .8rem; background: var(--sl-color-gray-6); border-bottom: 2px solid var(--sl-color-accent); }
+  .banner strong { text-transform: uppercase; letter-spacing: .08em; font-size: var(--sl-text-xs); color: var(--sl-color-accent-high); }
+  .banner span { color: var(--sl-color-white); }
+  .banner code { margin-left: auto; font-size: var(--sl-text-xs); }
+  .lines { height: 13rem; margin: 0; padding: .5rem .8rem; overflow: auto; font-size: var(--sl-text-xs); line-height: 1.5; background: var(--sl-color-gray-6); }
+  .lines :global(span) { display: block; white-space: pre; }
+  .lines :global(.note) { color: var(--sl-color-gray-3); }
+  .lines :global(.last) { color: var(--sl-color-accent-high); }
+  .bar { display: flex; gap: .4rem; padding: .5rem; align-items: center; }
+  .count { min-width: 4.5rem; text-align: center; font-size: var(--sl-text-xs); font-variant-numeric: tabular-nums; }
+  .screen { cursor: pointer; }
+  button { background: none; color: var(--sl-color-gray-3); border: 0; cursor: pointer; font-size: var(--sl-text-sm); }
+  .track { display: flex; gap: .9rem; padding: 0 .8rem .6rem; }
+  .part { flex-basis: 0; min-width: max-content; }
+  .chapter { padding: 0; }
+  .chapter.on { color: var(--sl-color-white); }
+  /* les points sont créés par le script : hors de la portée des styles d'Astro */
+  .dots { display: flex; justify-content: space-between; align-items: center; height: 14px; }
+  .dots :global(.dot) { flex: 1; height: 14px; padding: 0; border: 0; cursor: pointer;
+    background: radial-gradient(circle, var(--sl-color-gray-4) 2.5px, transparent 3px); }
+  .dots :global(.dot:hover) { background: radial-gradient(circle, var(--sl-color-white) 3.5px, transparent 4px); }
+  .dots :global(.dot.done) { background: radial-gradient(circle, var(--sl-color-accent) 2.5px, transparent 3px); }
+  .dots :global(.dot.now) { position: relative; background: none; }
+  .dots :global(.dot.now)::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px;
+    transform: translate(-50%, -50%); border-radius: 50%; background: var(--sl-color-accent-high); pointer-events: none; }
+</style>

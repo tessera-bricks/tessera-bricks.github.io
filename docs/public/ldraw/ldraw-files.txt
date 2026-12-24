@@ -1,0 +1,10 @@
+p/4-4cyli.dat
+p/4-4disc.dat
+p/4-4edge.dat
+p/4-4ring3.dat
+p/box3u2p.dat
+p/box5.dat
+p/stud.dat
+p/stud4.dat
+parts/3001.dat
+parts/s/3001s01.dat

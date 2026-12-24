@@ -1,0 +1,324 @@
+---
+// L'expérience Tessera : un montage de séquence sur le vrai viewer, et les fichiers de la composition qu'il produit.
+const en = Astro.currentLocale === 'en';
+const tr = (fr: string, english: string) => (en ? english : fr);
+---
+<div class="xp not-content">
+  <div class="screen">
+    <tessera-viewer src="/runtime/model/defender.mpd" ldraw="/runtime/model/ldraw" interactive="false" edges="false"></tessera-viewer>
+    <div class="busy" hidden><i></i><span>{tr('Construction du décor…', 'Building the setting…')}</span></div>
+    <button type="button" class="replay" aria-label={tr('Lecture', 'Play')} hidden>▶</button>
+  </div>
+
+  <section class="montage" aria-label={tr('Montage de la séquence', 'Sequence editing')}>
+    <div class="bar">
+      <button type="button" class="play">▶</button>
+      <span class="clock"></span>
+      <button type="button" class="add">+ {tr('Plan', 'Shot')}</button>
+      <button type="button" class="remove">− {tr('Plan', 'Shot')}</button>
+    </div>
+    <div class="row"><span>{tr('Temps', 'Time')}</span><div class="lane ruler"></div></div>
+    <div class="row"><span>{tr('Caméra', 'Camera')}</span><div class="lane clips"></div></div>
+    <div class="row"><span>{tr('Assemblage', 'Assembly')}</span><div class="lane assembly"></div></div>
+  </section>
+
+  <div class="panels">
+    <form class="settings" onsubmit="return false">
+      <fieldset>
+        <legend class="shot-title"></legend>
+        <label>{tr('Caméra', 'Camera')}<select name="camera"></select></label>
+        <label>{tr('Mouvement', 'Move')}<select name="move">
+          <option value="fixed">{tr('Fixe', 'Still')}</option>
+          <option value="orbit">{tr('Orbite', 'Orbit')}</option>
+          <option value="closer">{tr('Rapprochement', 'Push in')}</option>
+          <option value="rise">{tr('Élévation', 'Rise')}</option>
+        </select></label>
+        <label>{tr('Transition', 'Transition')}<select name="transition">
+          <option value="">{tr('Coupe franche', 'Cut')}</option>
+          <option value="fade">{tr('Fondu', 'Fade')}</option>
+          <option value="wipe">{tr('Volet', 'Wipe')}</option>
+          <option value="iris">{tr('Iris', 'Iris')}</option>
+          <option value="push">{tr('Poussée', 'Push')}</option>
+        </select></label>
+        <label>{tr('Durée', 'Length')} <output></output><input type="range" name="length" min="2" max="8" step="0.5" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Viewer</legend>
+        <label>{tr('Décor', 'Setting')}<select name="stage">
+          <option value="desert">{tr('Désert', 'Desert')}</option>
+          <option value="showroom">Showroom</option>
+          <option value="studio">Studio</option>
+          <option value="plateau">{tr('Plateau', 'Turntable')}</option>
+          <option value="none">{tr('Aucun', 'None')}</option>
+        </select></label>
+        <label class="check"><input type="checkbox" name="edges" />{tr('Arêtes', 'Edges')}</label>
+        <label class="check"><input type="checkbox" name="build" checked />{tr('Le modèle s’assemble au début', 'The model assembles at the start')}</label>
+      </fieldset>
+    </form>
+
+    <section class="files">
+      <div class="tabs" role="tablist">
+        {['manifest.json', 'model', 'stage.json', 'cameras.json', 'animation.json', 'HTML'].map((n) => <button type="button" role="tab" data-file={n}>{n === 'model' ? 'model/defender.mpd' : n}</button>)}
+      </div>
+      <pre></pre>
+      <div class="actions">
+        <span class="hint"></span>
+        <button type="button" class="download">{tr('Télécharger le .tsra', 'Download the .tsra')}</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  const script = document.createElement('script');
+  script.type = 'module';
+  script.src = '/runtime/viewer/tessera-viewer.js';
+  document.head.append(script);
+
+  const en = document.documentElement.lang === 'en';
+  const tr = (fr: string, english: string) => (en ? english : fr);
+  import { makeCameras, timeline as buildTimeline, type Clip } from '../lib/experience';
+  const CAMERAS = makeCameras(tr);
+  const timeline = (clips: Clip[], build: boolean) => buildTimeline(clips, build, CAMERAS);
+  /** Une archive zip sans compression : de quoi écrire un .tsra. */
+  function zip(files: [string, string][]) {
+    const crc = (data: Uint8Array) => {
+      let c = ~0;
+      for (const b of data) { c ^= b; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); }
+      return ~c >>> 0;
+    };
+    const bytes = new TextEncoder();
+    const le = (size: number, ...values: [number, number][]) => {
+      const view = new DataView(new ArrayBuffer(size));
+      let at = 0;
+      for (const [n, v] of values) { n === 2 ? view.setUint16(at, v, true) : view.setUint32(at, v, true); at += n; }
+      return new Uint8Array(view.buffer);
+    };
+    const parts: Uint8Array[] = [], central: Uint8Array[] = [];
+    let offset = 0;
+    for (const [name, text] of files) {
+      const n = bytes.encode(name), data = bytes.encode(text), sum = crc(data);
+      const local = le(30, [4, 0x04034b50], [2, 20], [2, 0x800], [2, 0], [4, 0x00210000], [4, sum], [4, data.length], [4, data.length], [2, n.length], [2, 0]);
+      parts.push(local, n, data);
+      central.push(le(46, [4, 0x02014b50], [2, 20], [2, 20], [2, 0x800], [2, 0], [4, 0x00210000], [4, sum], [4, data.length], [4, data.length], [2, n.length], [2, 0], [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]), n);
+      offset += 30 + n.length + data.length;
+    }
+    const size = central.reduce((a, b) => a + b.length, 0);
+    const end = le(22, [4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, offset], [2, 0]);
+    return new Blob([...parts, ...central, end] as BlobPart[], { type: 'application/zip' });
+  }
+
+  async function start(box: HTMLElement) {
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector(s) as T;
+    const viewer = $('tessera-viewer') as any;
+    const form = $('.settings') as HTMLFormElement;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement & HTMLSelectElement;
+    for (const c of CAMERAS) field('camera').add(new Option(c.name, c.id));
+    const clips: Clip[] = [
+      { camera: 'trois-quarts', move: 'orbit', transition: '', length: 4 },
+      { camera: 'face', move: 'closer', transition: 'fade', length: 3 },
+      { camera: 'profil', move: 'fixed', transition: 'wipe', length: 2.5 },
+      { camera: 'dessus', move: 'rise', transition: 'iris', length: 3 },
+    ];
+    let selected = 0, t = 0, running = false, visible = true, file = 'animation.json';
+
+    await viewer.whenReady();
+    const raw = viewer.viewer;
+    const model = (await (await fetch('/runtime/model/defender.mpd')).text());
+    const desert = await (await fetch('/runtime/model/defender-stage.json')).text();
+    let anim = timeline(clips, field('build').checked);
+    raw.load_stage('desert', desert);
+    await viewer.loadScene({ version: 1, stage: JSON.parse(raw.stage_json()), stage_enabled: true, preset: 'desert', cameras: CAMERAS, output: [1920, 1080], timeline: anim });
+
+    const contents = (name: string): string => {
+      const json = (v: unknown) => JSON.stringify(v, null, 2);
+      if (name === 'manifest.json') return json({ format: 'tessera', version: 1, name: tr('Mon expérience', 'My experience'), app: 'tessera 0.1.0', model_name: 'defender.mpd', model_file: 'model/defender.mpd' });
+      if (name === 'model' || name === 'model/defender.mpd') return model;
+      if (name === 'stage.json') return json({ stage: JSON.parse(raw.stage_json()), stage_enabled: field('stage').value !== 'none', preset: field('stage').value });
+      if (name === 'cameras.json') return json({ cameras: CAMERAS, output: [1920, 1080] });
+      if (name === 'animation.json') return json({ timeline: anim });
+      return `<script type="module" src="tessera-viewer.js"><\/script>\n\n<tessera-viewer\n  src="experience.tsra"\n  ldraw="ldraw/"${field('edges').checked ? '' : '\n  edges="false"'}\n  autoplay>\n</tessera-viewer>`;
+    };
+    const showFile = () => {
+      const text = contents(file);
+      const lines = text.split('\n');
+      $('.files pre').textContent = lines.length > 400 ? lines.slice(0, 400).join('\n') + `\n… ${lines.length - 400} ${tr('lignes de plus', 'more lines')}` : text;
+      $('.hint').textContent = file === 'HTML' ? tr('Le même résultat, sur votre page.', 'The same result, on your page.') : `${lines.length} ${tr('lignes', 'lines')}`;
+      box.querySelectorAll<HTMLElement>('[data-file]').forEach((b) => b.classList.toggle('on', b.dataset.file === file));
+    };
+
+    const total = () => anim.duration;
+    const clipAt = (s: number) => { let a = 0; for (let i = 0; i < clips.length; i++) { a += clips[i].length; if (s < a) return i; } return clips.length - 1; };
+    const head = () => {
+      box.querySelectorAll<HTMLElement>('.lane').forEach((l) => l.style.setProperty('--at', `${(t / total()) * 100}%`));
+      $('.clock').textContent = `${t.toFixed(1)} / ${total().toFixed(1)} s`;
+    };
+    // à l'arrêt, le moteur ne suit pas les coupes : on regarde à travers la caméra du plan
+    const through = () => viewer.lookThrough(CAMERAS.findIndex((q) => q.id === clips[clipAt(t)].camera));
+    const seek = async () => { head(); await viewer.seek(Math.min(t, total() - 0.001)); await through(); };
+    const drawTracks = () => {
+      $('.ruler').replaceChildren(...Array.from({ length: Math.floor(total()) + 1 }, (_, s) => {
+        const tick = document.createElement('i');
+        tick.style.left = `${(s / total()) * 100}%`;
+        tick.textContent = String(s);
+        return tick;
+      }));
+      $('.clips').replaceChildren(...clips.map((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.flexGrow = String(c.length);
+        b.className = i === selected ? 'clip on' : 'clip';
+        b.textContent = `${i && c.transition ? '⨯ ' : ''}${i + 1}. ${CAMERAS.find((q) => q.id === c.camera)!.name}`;
+        b.onclick = () => { selected = i; t = clips.slice(0, i).reduce((a, q) => a + q.length, 0) + 0.45 * (i ? 1 : 0); stop(); drawTracks(); seek(); };
+        return b;
+      }));
+      const bar = document.createElement('i');
+      bar.className = 'bar-build';
+      bar.style.width = field('build').checked ? `${(Math.min(clips[0].length, 4) / total()) * 100}%` : '0';
+      $('.assembly').replaceChildren(bar);
+      const c = clips[selected];
+      $('.shot-title').textContent = `${tr('Plan', 'Shot')} ${selected + 1}`;
+      field('camera').value = c.camera; field('move').value = c.move; field('transition').value = c.transition; field('length').value = String(c.length);
+      field('transition').disabled = !selected;
+      $('.settings output').textContent = `${c.length} s`;
+      ($('.add') as HTMLButtonElement).disabled = clips.length >= 6;
+      ($('.remove') as HTMLButtonElement).disabled = clips.length <= 1;
+    };
+    /** Le montage a changé : la timeline est refaite et rejouée à l'instant courant. */
+    const rebuild = async () => {
+      anim = timeline(clips, field('build').checked);
+      t = Math.min(t, total());
+      drawTracks();
+      await viewer.loadTimeline(anim);
+      await seek();
+      showFile();
+    };
+
+    const replay = $('.replay');
+    const play = $('.play');
+    const stop = () => {
+      if (running) viewer.pause().then(seek);
+      running = false; play.textContent = '▶'; replay.hidden = true;
+    };
+    let last = 0;
+    async function tick(now: number) {
+      if (!running) return;
+      t = Math.min(total(), t + Math.max(0, Math.min(now - last, 100)) / 1000);
+      last = now;
+      const i = clipAt(t);
+      if (i !== selected) { selected = i; drawTracks(); await through(); }
+      head();
+      if (t >= total()) { stop(); replay.hidden = false; return; }
+      if (visible) requestAnimationFrame(tick);
+      else stop();
+    }
+    // c'est le moteur qui joue (coupes et transitions) ; la tête de lecture suit
+    const run = async () => {
+      if (t >= total()) t = 0;
+      running = true; replay.hidden = true; play.textContent = '❚❚';
+      await seek();
+      await viewer.play();
+      last = performance.now(); requestAnimationFrame(tick);
+    };
+    play.onclick = () => (running ? stop() : run());
+    replay.onclick = () => { t = 0; run(); };
+    $('.ruler').onclick = (e) => {
+      const r = $('.ruler').getBoundingClientRect();
+      t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total();
+      stop(); selected = clipAt(t); drawTracks(); seek();
+    };
+    $('.add').onclick = () => {
+      clips.splice(selected + 1, 0, { camera: CAMERAS[(clips.length) % CAMERAS.length].id, move: 'orbit', transition: 'fade', length: 3 });
+      selected += 1; rebuild();
+    };
+    $('.remove').onclick = () => { clips.splice(selected, 1); selected = Math.min(selected, clips.length - 1); rebuild(); };
+
+    form.oninput = async (e) => {
+      const name = (e.target as HTMLInputElement).name;
+      const c = clips[selected];
+      if (name === 'camera') c.camera = field('camera').value;
+      else if (name === 'move') c.move = field('move').value;
+      else if (name === 'transition') c.transition = field('transition').value;
+      else if (name === 'length') c.length = Number(field('length').value);
+      else if (name === 'edges') { await viewer.setEdges(field('edges').checked); await seek(); return showFile(); }
+      else if (name === 'stage') {
+        stop();
+        $('.busy').hidden = false;
+        // laisser le voile s'afficher : la construction bloque la page
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const stage = field('stage').value;
+        if (stage === 'desert') raw.load_stage('desert', desert);
+        else await viewer.setStage(stage);
+        await seek();
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        $('.busy').hidden = true;
+        return showFile();
+      }
+      await rebuild();
+    };
+    box.querySelectorAll<HTMLElement>('[data-file]').forEach((b) => (b.onclick = () => { file = b.dataset.file!; showFile(); }));
+    $('.download').onclick = () => {
+      const names = ['manifest.json', 'model/defender.mpd', 'stage.json', 'cameras.json', 'animation.json'];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(zip(names.map((n) => [n, contents(n)])));
+      a.download = 'experience.tsra';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+
+    await viewer.setLoop(false);
+    drawTracks();
+    showFile();
+    await seek();
+    new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; }).observe($('.screen'));
+    // ?at=6 : ouvrir à la sixième seconde, sans jouer
+    const asked = new URLSearchParams(location.search).get('at');
+    if (asked) { t = Math.min(total(), Number(asked) || 0); selected = clipAt(t); drawTracks(); await seek(); }
+    else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) run();
+  }
+
+  customElements.whenDefined('tessera-viewer').then(() => document.querySelectorAll<HTMLElement>('.xp').forEach(start));
+</script>
+
+<style>
+  .xp { display: grid; gap: 1rem; }
+  .screen { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--sl-color-gray-5); border-radius: 10px; overflow: hidden; }
+  tessera-viewer { width: 100%; height: 100%; }
+  .busy { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem; background: rgb(16 20 28 / .82); }
+  .busy i { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 3px solid var(--sl-color-gray-5); border-top-color: var(--sl-color-accent); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .busy[hidden], .replay[hidden] { display: none; }
+  .replay { position: absolute; inset: 0; margin: auto; width: 5rem; height: 5rem; border-radius: 50%; background: rgb(20 22 26 / .75); color: var(--sl-color-accent-high); font-size: 1.8rem; }
+  button { background: var(--sl-color-gray-6); color: var(--sl-color-gray-2); border: 1px solid var(--sl-color-gray-5); border-radius: 6px; padding: .2rem .7rem; cursor: pointer; font-size: var(--sl-text-sm); }
+  button:disabled { opacity: .4; cursor: default; }
+  select, input[type=range] { width: 100%; }
+  select { background: var(--sl-color-gray-6); color: var(--sl-color-white); border: 1px solid var(--sl-color-gray-5); border-radius: 6px; padding: .2rem .4rem; }
+  .montage, .settings fieldset, .files { border: 1px solid var(--sl-color-gray-5); border-radius: 10px; background: var(--sl-color-gray-6); }
+  .montage { padding: .6rem .8rem; display: grid; gap: .35rem; }
+  .bar { display: flex; gap: .5rem; align-items: center; }
+  .clock { margin-right: auto; font-size: var(--sl-text-xs); font-variant-numeric: tabular-nums; }
+  .row { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .5rem; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+  .lane { position: relative; height: 2rem; min-width: 0; }
+  .lane::after { content: ''; position: absolute; top: -.2rem; bottom: -.2rem; left: var(--at, 0%); width: 2px; background: var(--sl-color-accent-high); pointer-events: none; }
+  .ruler { height: 1.2rem; cursor: pointer; }
+  .ruler :global(i) { position: absolute; font-style: normal; border-left: 1px solid var(--sl-color-gray-4); padding-left: 3px; }
+  .clips { display: flex; }
+  .clips :global(.clip) { flex-basis: 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; padding: 0 .5rem; cursor: pointer;
+    font-size: var(--sl-text-xs); color: var(--sl-color-gray-2); background: var(--sl-color-gray-5); border: 1px solid var(--sl-color-bg); border-radius: 5px; }
+  .clips :global(.clip.on) { background: var(--sl-color-accent-low); border-color: var(--sl-color-accent); color: var(--sl-color-white); }
+  .assembly { height: 1rem; }
+  .assembly :global(.bar-build) { position: absolute; inset: 2px auto 2px 0; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--sl-color-accent)); }
+  .panels { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1rem; }
+  .settings { display: grid; gap: 1rem; align-content: start; margin: 0; }
+  .settings fieldset { display: grid; gap: .6rem; padding: .6rem .8rem .8rem; margin: 0; }
+  .settings legend { color: var(--sl-color-accent-high); font-size: var(--sl-text-xs); text-transform: uppercase; letter-spacing: .08em; }
+  .settings label { display: grid; gap: .2rem; font-size: var(--sl-text-xs); }
+  .settings .check { display: flex; gap: .4rem; align-items: center; }
+  .files { display: flex; flex-direction: column; overflow: hidden; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .25rem; padding: .5rem; border-bottom: 2px solid var(--sl-color-accent); }
+  .tabs button { font-family: var(--sl-font-mono); font-size: var(--sl-text-xs); }
+  .tabs button.on { background: var(--sl-color-accent-low); border-color: var(--sl-color-accent); color: var(--sl-color-white); }
+  .files pre { margin: 0; padding: .6rem .8rem; height: 24rem; overflow: auto; font-size: var(--sl-text-xs); line-height: 1.5; }
+  .actions { display: flex; justify-content: space-between; align-items: center; padding: .5rem; font-size: var(--sl-text-xs); border-top: 1px solid var(--sl-color-gray-5); }
+  @media (max-width: 50rem) { .panels { grid-template-columns: 1fr; } .row { grid-template-columns: 4.5rem 1fr; } }
+</style>

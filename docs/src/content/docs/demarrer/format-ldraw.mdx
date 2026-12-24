@@ -1,0 +1,81 @@
+---
+title: Le format LDraw en 30 secondes
+description: "Les trois fichiers du format officiel : la pièce .dat, le modèle .ldr, l'assemblage .mpd"
+---
+
+import Brick from '../../../components/Brick.astro';
+import Showcase from '../../../components/Showcase.astro';
+
+<Showcase chapters={['part', 'model', 'mpd']} />
+
+[LDraw](https://www.ldraw.org/) est un format ouvert, en **texte** : une instruction par ligne, et le premier chiffre dit de quoi il s'agit.
+
+| Type | Instruction | Écriture |
+|---|---|---|
+| `0` | Commentaire ou commande | `0 STEP` |
+| `1` | Appel d'un autre fichier | `1 couleur x y z a b c d e f g h i fichier` |
+| `2` | Arête | `2 24 x1 y1 z1 x2 y2 z2` |
+| `3` | Triangle | `3 16` puis 3 points |
+| `4` | Quadrilatère | `4 16` puis 4 points |
+| `5` | Arête conditionnelle | `5 24` puis 2 points et 2 points de contrôle |
+
+- **Couleurs** : `16` reprend la couleur de l'appelant, `24` la couleur d'arête qui va avec.
+- **Unité** : le LDU. Tenons espacés de 20, brique haute de 24, plaque de 8.
+- **Axe** : **Y pointe vers le bas**.
+
+## `.dat` : la pièce
+
+La géométrie d'une pièce : arêtes, faces, et appels à des formes communes (tenons, tubes).
+
+```text
+0 Brick  2 x  4
+0 Name: 3001.dat
+0 BFC CERTIFY CCW
+1 16 30 0 10   1 0 0 0 1 0 0 0 1 stud.dat
+2 24 -40 24 -20   40 24 -20
+4 16 -40 0 -20   -40 24 -20   40 24 -20   40 0 -20
+```
+
+*Extrait abrégé : un tenon, une arête, une face.*
+
+<div class="paire">
+  <Brick src="/docs/exemples/brique.ldr" label="Dessus" />
+  <Brick src="/docs/exemples/brique.ldr" label="Dessous" pitch={-40} />
+</div>
+
+## `.ldr` : le modèle
+
+Une ligne de type `1` par pièce posée. `0 STEP` termine une étape de montage.
+
+```text
+0 Deux briques
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat
+0 STEP
+1 1 20 -24 0 1 0 0 0 1 0 0 0 1 3001.dat
+```
+
+<Brick src="/docs/exemples/deux-briques.ldr" label="deux-briques.ldr" />
+
+[Télécharger `deux-briques.ldr`](/docs/exemples/deux-briques.ldr)
+
+## `.mpd` : plusieurs modèles dans un fichier
+
+Chaque bloc commence par `0 FILE`. Le premier est le modèle principal, les autres ne s'affichent que s'ils sont appelés.
+
+```text
+0 FILE piles.mpd
+1 16 -60 0 0 1 0 0 0 1 0 0 0 1 pile.ldr
+1 16 60 0 0 0 0 1 0 1 0 -1 0 0 pile.ldr
+0 FILE pile.ldr
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat
+1 14 0 -24 0 1 0 0 0 1 0 0 0 1 3001.dat
+1 2 0 -48 0 1 0 0 0 1 0 0 0 1 3001.dat
+```
+
+<Brick src="/docs/exemples/piles.mpd" label="piles.mpd" />
+
+[Télécharger `piles.mpd`](/docs/exemples/piles.mpd)
+
+## La référence officielle
+
+La spécification complète est publiée sur [library.ldraw.org/documentation](https://library.ldraw.org/documentation).

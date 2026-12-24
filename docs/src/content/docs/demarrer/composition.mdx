@@ -1,0 +1,41 @@
+---
+title: Le format Tessera en 30 secondes
+description: Le fichier .tsra, qui réunit un modèle, son décor, ses caméras et son animation
+---
+
+import Brick from '../../../components/Brick.astro';
+import Showcase from '../../../components/Showcase.astro';
+
+<Showcase />
+
+Une archive zip qui réunit en un fichier le modèle et, au choix, le décor, les caméras, l’animation, la notice, la liste de pièces, les images de fond et une vignette. Seul son manifeste est obligatoire. Une archive créée par une version plus récente, ou de plus de 512 Mio une fois décompressée, est refusée.
+
+<Brick src="/docs/exemples/piles.tsra" label="piles.tsra : décor et composition à trois vues" pitch={14} composition="double" />
+
+*Les mêmes piles avec leur décor et une composition à trois vues : à gauche la vue libre, qui tourne, à droite deux caméras fixes, de dessus et de face.* [Télécharger `piles.tsra`](/docs/exemples/piles.tsra)
+
+## Les fichiers qui accompagnent un modèle
+
+| Fichier | Contenu |
+|---|---|
+| Scène (`.json`) | Décor, caméras, animation, assemblage |
+| `<nom>.notice.json` | Réglages de la notice |
+| `<nom>.stock.csv` | Les pièces dont on dispose pour construire |
+| `<nom>.stock-links.txt` | Les pièces utilisées à la place d’autres |
+
+## Listes de pièces
+
+À l’import : CSV (dont Rebrickable et Pick a Brick), BrickStore (`.bsx`, `.xml`) et LDCad (`.pbg`).
+
+## Exports
+
+| Sortie | Depuis |
+|---|---|
+| Notice en PDF ou en PNG | Mode Notice |
+| Images, séquence d’images, MP4 (sur ordinateur, avec `ffmpeg`) | Animation |
+| `.glb` (glTF) et `.obj` | Ligne de commande (`export`), en mètres, axe Y vers le haut |
+| Nomenclature en CSV | Ligne de commande (`bom`) |
+
+## Pas encore gérés
+
+Les fichiers BrickLink Studio (`.io`) ne s’ouvrent pas encore.

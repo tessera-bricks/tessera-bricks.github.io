@@ -1,0 +1,47 @@
+---
+const en = Astro.currentLocale === 'en';
+---
+<div class="live not-content">
+  <tessera-viewer src={"/runtime/model/defender.mpd"} ldraw={"/runtime/model/ldraw"} stage="plateau"></tessera-viewer>
+  <div class="bar">
+    <label>{en ? 'Setting' : 'Décor'} <select class="stage"></select></label>
+    <label>{en ? 'Step' : 'Étape'} <input class="step" type="range" min="1" disabled /></label>
+    <button class="frame" type="button">{en ? 'Reframe' : 'Recadrer'}</button>
+  </div>
+  <pre class="log">…</pre>
+</div>
+<script is:inline type="module">
+  // Chargé à l'exécution : le viewer est servi tel quel depuis public/.
+  const script = document.createElement('script');
+  script.type = 'module';
+  script.src = "/runtime/viewer/tessera-viewer.js";
+  document.head.append(script);
+</script>
+<script>
+  customElements.whenDefined('tessera-viewer').then(() => {
+    for (const box of document.querySelectorAll('.live')) {
+      const viewer = box.querySelector('tessera-viewer') as any;
+      const select = box.querySelector('.stage') as HTMLSelectElement;
+      const step = box.querySelector('.step') as HTMLInputElement;
+      const log = box.querySelector('.log')!;
+      const say = (code: string) => (log.textContent = code);
+      viewer.addEventListener('tessera-ready', async ({ detail }: any) => {
+        say(`tessera-ready ${JSON.stringify(detail)}`);
+        select.replaceChildren(...(await viewer.stagePresets()).map((n: string) => new Option(n, n, false, n === 'plateau')));
+        step.max = String(detail.steps); step.value = step.max;
+        step.disabled = false;
+      });
+      viewer.addEventListener('tessera-error', ({ detail }: any) => say(`tessera-error ${detail.message}`));
+      select.onchange = () => { viewer.setStage(select.value); say(`viewer.setStage('${select.value}')`); };
+      step.oninput = () => { viewer.setStep(+step.value); say(`viewer.setStep(${step.value})`); };
+      (box.querySelector('.frame') as HTMLElement).onclick = () => { viewer.reframe(); say('viewer.reframe()'); };
+    }
+  });
+</script>
+<style>
+  .live { border: 1px solid var(--sl-color-gray-5); border-radius: 8px; overflow: hidden; }
+  tessera-viewer { width: 100%; height: 420px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: .6rem .8rem; }
+  select, button { background: var(--sl-color-gray-6); color: var(--sl-color-text); border: 1px solid var(--sl-color-gray-5); border-radius: 4px; padding: .2rem .6rem; }
+  .log { margin: 0; padding: .5rem .8rem; border-top: 1px solid var(--sl-color-gray-5); white-space: pre-wrap; font-size: var(--sl-text-xs); }
+</style>

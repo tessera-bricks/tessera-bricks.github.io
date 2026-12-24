@@ -1,0 +1,358 @@
+---
+// Accueil de la documentation : le viewer en hero pleine largeur, sa barre de montage (comme « L'expérience »),
+// puis les deux produits (Studio, Viewer) et les accès rapides.
+const en = Astro.currentLocale === 'en';
+const tr = (fr: string, english: string) => (en ? english : fr);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const to = (path: string) => `${base}${en ? '/en' : ''}${path}`;
+const releases = 'https://github.com/tessera-bricks/tessera-studio/releases/latest';
+
+const products = [
+  {
+    id: 'studio', icon: `${base}/icons/tessera-studio.png`, name: 'Studio',
+    motto: tr('Construire · Éditer · Documenter', 'Build · Edit · Document'),
+    text: tr('L’éditeur LDraw complet : pièces, étapes, animation, notice de montage.', 'The complete LDraw editor: parts, steps, animation, building instructions.'),
+    points: [tr('macOS, Windows, Linux', 'macOS, Windows, Linux'), tr('Aussi dans le navigateur', 'Also in the browser'), tr('Notice PDF et export', 'PDF instructions and export')],
+    primary: { text: tr('Télécharger', 'Download'), href: releases, download: true },
+    secondary: { text: tr('Essayer en ligne', 'Try it online'), href: to('/reference/studio-web/') },
+  },
+  {
+    id: 'viewer', icon: `${base}/icons/tessera-viewer.svg`, name: 'Viewer',
+    motto: tr('Intégrer · Animer · Partager', 'Embed · Animate · Share'),
+    text: tr('Un viewer 3D pour votre site, piloté par une API JavaScript.', 'A 3D viewer for your site, driven by a JavaScript API.'),
+    points: [tr('Une balise <tessera-viewer>', 'One <tessera-viewer> tag'), tr('Caméras, décors, animation', 'Cameras, settings, animation'), tr('Wasm, sans dépendance', 'Wasm, no dependency')],
+    primary: { text: tr('Voir la démo', 'See the demo'), href: to('/demarrer/experience/') },
+    secondary: { text: tr('Documentation API', 'API documentation'), href: to('/api/integration/') },
+  },
+];
+const stages = [
+  { id: 'desert', name: tr('Désert', 'Desert') },
+  { id: 'desert-arctic', name: tr('Désert arctique', 'Arctic desert') },
+  { id: 'marecage', name: tr('Marécage', 'Swamp') },
+];
+const quick = [
+  { text: tr('Démarrer', 'Getting started'), href: to('/demarrer/presentation/'), icon: '▶' },
+  { text: tr('Logiciel', 'Software'), href: to('/logiciel/viewer/navigation/'), icon: '▣' },
+  { text: tr('API JavaScript', 'JavaScript API'), href: to('/api/integration/'), icon: '{}' },
+  { text: tr('Référence', 'Reference'), href: to('/reference/raccourcis/'), icon: '☰' },
+];
+---
+<div class="home not-content">
+  <section class="hero">
+    <div class="screen">
+      <tessera-viewer src="/runtime/model/defender.tsra" ldraw="/runtime/model/ldraw" manifest="/runtime/model/ldraw/ldraw-files.txt" interactive="false"></tessera-viewer>
+      <div class="busy"><img src="/runtime/viewer/loader.svg" alt="" width="160" height="160" /><span>{tr('Construction du décor…', 'Building the setting…')}</span></div>
+    </div>
+    <div class="veil"></div>
+    <div class="copy">
+      <span class="badge">Documentation</span>
+      <p class="title">{tr('Modèles en briques,', 'Brick models,')}<br /><em>{tr('du fichier à l’animation.', 'from file to animation.')}</em></p>
+      <p>{tr('Lire, éditer et mettre en scène vos modèles LDraw : un studio pour construire, un viewer pour intégrer.', 'Read, edit and stage your LDraw models: a studio to build, a viewer to embed.')}</p>
+      <div class="actions">
+        <a class="btn primary" href={to('/demarrer/presentation/')}>{tr('Démarrer', 'Get started')} →</a>
+        <a class="btn" href={releases}>↓ {tr('Télécharger', 'Download')}</a>
+      </div>
+    </div>
+    <span class="live"><i></i>{tr('Viewer en direct · 42110', 'Live viewer · 42110')}</span>
+    <aside class="note" hidden>
+      <div class="msg">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)" /><circle cx="12" cy="12" r="2.6" /></svg>
+        <p><b>{tr('Ceci n’est pas une vidéo.', 'This is not a video.')}</b> {tr('Explorez la scène : glissez, zoomez.', 'Explore the scene: drag, zoom.')}</p>
+      </div>
+      <div class="stages" role="group" aria-label={tr('Décor', 'Setting')}>
+        {stages.map((st) => <button type="button" data-stage={st.id} class={st.id === 'desert' ? 'on' : ''}>{st.name}</button>)}
+      </div>
+      <button type="button" class="replay" title={tr('Rejouer la séquence', 'Replay the sequence')} aria-label={tr('Rejouer la séquence', 'Replay the sequence')}>↻</button>
+    </aside>
+  </section>
+
+  <section class="montage" aria-label={tr('Lecture', 'Playback')}>
+    <div class="bar">
+      <button type="button" class="play" aria-label={tr('Lecture / pause', 'Play / pause')}>▶</button>
+      <span class="clock"></span>
+    </div>
+    <div class="row"><span>{tr('Temps', 'Time')}</span><div class="lane ruler"></div></div>
+    <div class="row"><span>{tr('Caméra', 'Camera')}</span><div class="lane clips"></div></div>
+    <div class="row assembly-row"><span>{tr('Assemblage', 'Assembly')}</span><div class="lane assembly"></div></div>
+  </section>
+
+  <div class="wrap">
+    <section class="products">
+      {products.map((p) => (
+        <article class={`product ${p.id}`}>
+          <header>
+            <img src={p.icon} alt="" width="56" height="56" />
+            <div><h2>Tessera <em>{p.name}</em></h2><span>{p.motto}</span></div>
+          </header>
+          <p>{p.text}</p>
+          <ul>{p.points.map((t) => <li>{t}</li>)}</ul>
+          <footer>
+            <a class="btn primary" href={p.primary.href}>{p.primary.download ? '↓ ' : ''}{p.primary.text}{p.primary.download ? '' : ' →'}</a>
+            <a class="more" href={p.secondary.href}>{p.secondary.text} →</a>
+          </footer>
+        </article>
+      ))}
+    </section>
+
+    <p class="eyebrow">{tr('Aller directement à', 'Jump straight to')}</p>
+    <nav class="quick">
+      {quick.map((q) => <a href={q.href}><b>{q.icon}</b><span>{q.text}</span><i>›</i></a>)}
+    </nav>
+  </div>
+</div>
+
+<script>
+  const script = document.createElement('script');
+  script.type = 'module';
+  script.src = '/runtime/viewer/tessera-viewer.js';
+  document.head.append(script);
+  import { makeCameras, overviewCamera, timeline, type Clip } from '../lib/experience';
+
+  const en = document.documentElement.lang === 'en';
+  const tr = (fr: string, english: string) => (en ? english : fr);
+  const CAMERAS = [...makeCameras(tr), overviewCamera(tr)];
+  // Des coupes franches. Les pièces tombent du ciel (hors cadre) pendant le premier plan ; la séquence se
+  // termine par un travelling avant, de la vue large à un plan serré en trois-quarts qui garde tout le modèle, et c'est de là que le visiteur reprend la main.
+  const clips: Clip[] = [
+    { camera: 'trois-quarts', move: 'orbit', transition: '', length: 6 },
+    { camera: 'face', move: 'closer', transition: '', length: 2.5 },
+    { camera: 'profil', move: 'fixed', transition: '', length: 2.5 },
+    { camera: 'dessus', move: 'rise', transition: '', length: 2.5 },
+    { camera: 'ensemble', move: 'closer', transition: '', length: 4, ratio: 0.6 },
+  ];
+  const ASSEMBLY = 5.4;
+  const anim = timeline(clips, true, CAMERAS, { scatter: 1, order: 1, distance: 6, stagger: 0.8, spin: 180, mode: 1, duration: ASSEMBLY, easing: 'linear' });
+  const total = anim.duration;
+
+  async function start(box: HTMLElement) {
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector(s) as T;
+    const viewer = $('tessera-viewer') as any;
+    let selected = 0, t = 0, running = false, visible = true;
+
+    // la barre de montage s'affiche tout de suite ; le viewer, lui, se charge en arrière-plan
+    const ready = (async () => {
+      await viewer.whenReady();
+      // le .tsra a déjà construit son décor : on ne le réapplique pas (loadScene le reconstruirait, sol compris, d'où un gel).
+      // On réutilise les premières caméras de prise de vue du fichier, et on leur donne la pose de l'accueil.
+      while ((await viewer.shotCameras()).length < CAMERAS.length) await viewer.addShotCamera();
+      const ids: string[] = (await viewer.shotCameras()).map((c: { id: string }) => c.id);
+      let json = JSON.stringify(anim);
+      for (const [i, c] of CAMERAS.entries()) {
+        const { id, ...fields } = c;
+        await viewer.updateShotCamera(i, { ...fields, above_ground: false, look: [0, 0], aim_weight: 1 });
+        json = json.split(`cameras/${id}/`).join(`cameras/${ids[i]}/`).split(`"camera":"${id}"`).join(`"camera":"${ids[i]}"`);
+      }
+      await viewer.loadTimeline(json);
+      await viewer.setLoop(false);
+      await viewer.seek(0);
+      await viewer.lookThrough(0);
+    })();
+    // sans WebGPU ni WebGL, le viewer ne démarre pas : on le dit au lieu de laisser tourner l'attente
+    ready.catch(() => { $('.busy span').textContent = tr('Le viewer 3D n’a pas pu démarrer sur ce navigateur.', 'The 3D viewer could not start in this browser.'); $('.busy img').hidden = true; });
+
+    const clipAt = (s: number) => { let a = 0; for (let i = 0; i < clips.length; i++) { a += clips[i].length; if (s < a) return i; } return clips.length - 1; };
+    const head = () => {
+      box.querySelectorAll<HTMLElement>('.lane').forEach((l) => l.style.setProperty('--at', `${(t / total) * 100}%`));
+      $('.clock').textContent = `${t.toFixed(1)} / ${total.toFixed(1)} s`;
+    };
+    const through = () => viewer.lookThrough(CAMERAS.findIndex((q) => q.id === clips[clipAt(t)].camera));
+    const seek = async () => { head(); await ready; await viewer.seek(Math.min(t, total - 0.001)); await through(); };
+    const draw = () => {
+      $('.ruler').replaceChildren(...Array.from({ length: Math.floor(total) + 1 }, (_, s) => {
+        const tick = document.createElement('i');
+        tick.style.left = `${(s / total) * 100}%`;
+        tick.textContent = String(s);
+        return tick;
+      }));
+      $('.clips').replaceChildren(...clips.map((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.flexGrow = String(c.length);
+        b.className = i === selected ? 'clip on' : 'clip';
+        b.textContent = `${i && c.transition ? '⨯ ' : ''}${i + 1}. ${CAMERAS.find((q) => q.id === c.camera)!.name}`;
+        b.onclick = () => { selected = i; t = clips.slice(0, i).reduce((a, q) => a + q.length, 0) + (i ? 0.45 : 0); stop(); draw(); seek(); };
+        return b;
+      }));
+      const bar = document.createElement('i');
+      bar.className = 'bar-build';
+      bar.style.width = `${(ASSEMBLY / total) * 100}%`;
+      $('.assembly').replaceChildren(bar);
+    };
+
+    const replay = $('.replay');
+    const note = $('.note');
+    // la séquence est une lecture : la souris est coupée. À la fin, la scène est rendue au visiteur.
+    const explore = (on: boolean) => { note.hidden = !on; viewer.setAttribute('interactive', String(on)); };
+    const play = $('.play');
+    const stop = () => {
+      if (running) viewer.pause().then(seek);
+      running = false; play.textContent = '▶';
+    };
+    let last = 0;
+    async function tick(now: number) {
+      if (!running) return;
+      t = Math.min(total, t + Math.max(0, Math.min(now - last, 100)) / 1000);
+      last = now;
+      const i = clipAt(t);
+      if (i !== selected) { selected = i; draw(); await through(); }
+      head();
+      if (t >= total) { stop(); explore(true); return; }
+      if (visible) requestAnimationFrame(tick); else stop();
+    }
+    const run = async () => {
+      if (t >= total) t = 0;
+      running = true; explore(false); play.textContent = '❚❚';
+      await seek();
+      await viewer.play();
+      last = performance.now(); requestAnimationFrame(tick);
+    };
+    play.onclick = () => (running ? stop() : run());
+    replay.onclick = () => { t = 0; run(); };
+    // changer de décor : la scène (caméras, assemblage, séquence) reste, seul le décor change ; on peut la rejouer
+    const stages = box.querySelectorAll<HTMLElement>('.stages button');
+    stages.forEach((b) => (b.onclick = async () => {
+      if (b.classList.contains('on')) return;
+      stages.forEach((o) => o.classList.toggle('on', o === b));
+      const busy = $('.busy'); busy.hidden = false;
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await viewer.setStage(b.dataset.stage);
+      await viewer.seek(Math.min(t, total - 0.001));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      busy.hidden = true;
+    }));
+    $('.ruler').onclick = (e) => {
+      const r = $('.ruler').getBoundingClientRect();
+      t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total;
+      stop(); selected = clipAt(t); draw(); seek();
+    };
+
+    draw(); head();
+    await seek();
+    // le décor est en place, la première image est celle de la séquence : on montre le viewer
+    box.classList.add('ready');
+    $('.busy').hidden = true;
+    new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; }).observe($('.screen'));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) run();
+  }
+
+  customElements.whenDefined('tessera-viewer').then(() => document.querySelectorAll<HTMLElement>('.home').forEach(start));
+</script>
+
+<style>
+  .home { --viewer: #3cc8dc; --viewer-low: #0e3a42; --viewer-high: #b8f1f8;
+    width: 100vw; margin-inline: calc(50% - 50vw); }
+  :global(:root[data-theme='light']) .home { --viewer: #0c7a8c; --viewer-low: #d4f1f6; --viewer-high: #06434d; }
+  :global(body:has(.home)) { overflow-x: clip; }
+  :global(body:has(.home) #_top) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :global(body:has(.home) .content-panel) { padding: 0; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; height: clamp(26rem, 72vh, 44rem); overflow: hidden; background: var(--sl-color-black); }
+  /* le viewer est plus large que l'écran et décalé : le modèle se tient à droite du texte */
+  .screen { position: absolute; inset: 0 auto 0 0; width: 144%; }
+  tessera-viewer { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .7s ease; }
+  .ready tessera-viewer { opacity: 1; }
+  .veil { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--sl-color-black) 94%, transparent) 0%, color-mix(in srgb, var(--sl-color-black) 78%, transparent) 40%, transparent 72%); }
+  .copy { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding-inline: clamp(1.25rem, 6vw, 6rem); width: min(46rem, 100%); }
+  .badge { align-self: flex-start; background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); font-size: var(--sl-text-xs); font-weight: 600; padding: .25rem .8rem; border-radius: 99px; }
+  .copy .title { margin: 0; max-width: none; font-size: clamp(1.75rem, 4.2vw, 3.4rem); line-height: 1.12; font-weight: 700; color: var(--sl-color-white); }
+  .title em { font-style: normal; color: var(--sl-color-accent); }
+  .copy p:not(.title) { margin: 0; max-width: 34rem; color: var(--sl-color-gray-2); font-size: clamp(.95rem, 1.4vw, 1.15rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .4rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: .65rem 1.3rem; border-radius: .55rem; font-weight: 700; text-decoration: none;
+    color: var(--sl-color-white); background: color-mix(in srgb, var(--sl-color-black) 70%, transparent); border: 1px solid var(--sl-color-gray-5); }
+  .btn:hover { border-color: var(--sl-color-accent); }
+  .btn.primary { background: var(--sl-color-accent); border-color: var(--sl-color-accent); color: var(--sl-color-black); }
+  :global(:root[data-theme='light']) .btn.primary { color: #fff; }
+  .live { position: absolute; right: 1.2rem; top: 1rem; display: inline-flex; align-items: center; gap: .5rem; font-size: var(--sl-text-xs); color: var(--sl-color-gray-2);
+    background: color-mix(in srgb, var(--sl-color-black) 80%, transparent); border: 1px solid var(--sl-color-gray-5); padding: .2rem .8rem; border-radius: 99px; }
+  .live i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--sl-color-accent); }
+  .note { position: absolute; right: clamp(1rem, 4vw, 4rem); bottom: 1.6rem; display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; padding: .45rem .5rem .45rem 1rem; border-radius: 99px;
+    font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); background: color-mix(in srgb, var(--sl-color-black) 78%, transparent);
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 55%, transparent); backdrop-filter: blur(8px); animation: rise .5s ease both; }
+  .msg { display: flex; align-items: center; gap: .6rem; }
+  .msg svg { flex: none; color: var(--sl-color-accent); }
+  .msg p { margin: 0; line-height: 1.35; }
+  .msg b { color: var(--sl-color-white); }
+  .stages { display: flex; gap: .2rem; padding: .2rem; border-radius: 99px; background: color-mix(in srgb, var(--sl-color-gray-5) 55%, transparent); }
+  .stages button { border: 0; border-radius: 99px; padding: .3rem .8rem; font: inherit; font-size: var(--sl-text-xs); font-weight: 600; cursor: pointer; background: transparent; color: var(--sl-color-gray-2); white-space: nowrap; }
+  .stages button:hover { color: var(--sl-color-white); }
+  .stages button.on { background: var(--sl-color-accent); color: var(--sl-color-black); }
+  :global(:root[data-theme='light']) .stages button.on { color: #fff; }
+  .replay { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.1rem;
+    background: var(--sl-color-accent); color: var(--sl-color-black); }
+  :global(:root[data-theme='light']) .replay { color: #fff; }
+  .replay:hover { filter: brightness(1.12); }
+  @keyframes rise { from { opacity: 0; translate: 0 .6rem; } }
+  .busy { position: absolute; inset: 0; transition: opacity .5s;  display: grid; place-content: center; justify-items: center; gap: .6rem; background: color-mix(in srgb, var(--sl-color-black) 70%, transparent); }
+  .busy[hidden], .note[hidden] { display: none; }
+  .busy img { width: min(35%, 160px); height: auto; }
+  @keyframes spin { to { rotate: 1turn; } }
+
+  /* ---------- barre de montage (même rendu que L'expérience, pleine largeur) ---------- */
+  .montage { display: grid; gap: .45rem; padding: .7rem clamp(1.25rem, 6vw, 6rem) .9rem; background: var(--sl-color-bg-nav); border-block: 1px solid var(--sl-color-gray-5); }
+  .bar { display: flex; gap: .75rem; align-items: center; }
+  .play { width: 2.2rem; height: 1.9rem; border: 0; border-radius: .45rem; background: var(--sl-color-accent); color: var(--sl-color-black); cursor: pointer; font-size: .8rem; }
+  :global(:root[data-theme='light']) .play { color: #fff; }
+  .clock { font-size: var(--sl-text-xs); font-variant-numeric: tabular-nums; font-family: var(--sl-font-mono); color: var(--sl-color-gray-2); }
+  .row { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .5rem; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+  .lane { position: relative; height: 2.1rem; min-width: 0; }
+  .lane::after { content: ''; position: absolute; top: -.2rem; bottom: -.2rem; left: var(--at, 0%); width: 2px; background: var(--sl-color-accent-high); pointer-events: none; }
+  .ruler { height: 1.3rem; cursor: pointer; }
+  .ruler :global(i) { position: absolute; font-style: normal; border-left: 1px solid var(--sl-color-gray-4); padding-left: 3px; font-family: var(--sl-font-mono); }
+  .clips { display: flex; }
+  .clips :global(.clip) { flex-basis: 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; padding: 0 .6rem; cursor: pointer;
+    font-size: var(--sl-text-xs); color: var(--sl-color-gray-2); background: var(--sl-color-gray-5); border: 1px solid var(--sl-color-bg-nav); border-radius: 6px; }
+  .clips :global(.clip.on) { background: var(--sl-color-accent-low); border-color: var(--sl-color-accent); color: var(--sl-color-white); }
+  .assembly { height: 1rem; }
+  .assembly :global(.bar-build) { position: absolute; inset: 2px auto 2px 0; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--sl-color-accent)); }
+
+  /* ---------- produits et accès rapides ---------- */
+  .wrap { padding: 3rem clamp(1.25rem, 6vw, 6rem) 4rem; max-width: 96rem; margin-inline: auto; }
+  .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .product { --acc: var(--sl-color-accent); position: relative; display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border: 1px solid var(--sl-color-gray-5); border-radius: 1rem;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 16%, var(--sl-color-gray-6)), var(--sl-color-gray-6) 55%); }
+  .product.viewer { --acc: var(--viewer); }
+  .product header { display: flex; gap: 1rem; align-items: center; }
+  .product img { border-radius: 22%; }
+  .product h2 { margin: 0; font-size: 1.35rem; border: 0; padding: 0; color: var(--sl-color-white); }
+  .product h2 em { font-style: normal; color: var(--acc); }
+  .product header span { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .product p { margin: 0; color: var(--sl-color-gray-2); }
+  .product ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  .product li { display: flex; align-items: center; gap: .6rem; font-size: var(--sl-text-sm); color: var(--sl-color-white); }
+  .product li::before { content: '✓'; flex: none; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; font-size: .7rem; font-weight: 700;
+    background: color-mix(in srgb, var(--acc) 22%, transparent); color: var(--acc); }
+  .product footer { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: .4rem; }
+  .product .btn.primary { background: var(--acc); border-color: var(--acc); color: var(--sl-color-black); }
+  :global(:root[data-theme='light']) .product .btn.primary { color: #fff; }
+  .more { color: var(--acc); font-weight: 600; text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+  .eyebrow { margin: 2.5rem 0 .8rem; font-size: var(--sl-text-xs); font-weight: 600; color: var(--sl-color-gray-3); }
+  .quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .quick a { display: flex; align-items: center; gap: .9rem; padding: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: .7rem; background: var(--sl-color-gray-6); text-decoration: none; color: var(--sl-color-white); font-weight: 700; transition: transform .2s, border-color .2s; }
+  .quick a:hover { transform: translateY(-3px); border-color: var(--sl-color-accent); }
+  .quick b { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .5rem; background: var(--sl-color-accent-low); color: var(--sl-color-accent); font-size: .9rem; }
+  .quick span { flex: 1; }
+  .quick i { font-style: normal; color: var(--sl-color-gray-3); font-size: 1.2rem; }
+
+  @media (max-width: 64rem) {
+    .products { grid-template-columns: 1fr; }
+    .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .screen { width: 150%; }
+  }
+  @media (max-width: 40rem) {
+    .hero { height: 34rem; }
+    .screen { width: 100%; inset: 0; }
+    .veil { background: linear-gradient(180deg, color-mix(in srgb, var(--sl-color-black) 95%, transparent) 0%, color-mix(in srgb, var(--sl-color-black) 60%, transparent) 62%, transparent 100%); }
+    .copy { justify-content: flex-start; padding-top: 1.75rem; gap: .8rem; }
+    .copy p:not(.title) { font-size: .9rem; }
+    .live { right: .8rem; top: .7rem; }
+    .note { left: .8rem; right: .8rem; bottom: .8rem; border-radius: 1rem; font-size: var(--sl-text-xs); padding: .6rem; justify-content: space-between; }
+    .stages { order: 3; width: 100%; justify-content: space-between; }
+    .stages button { flex: 1; padding-inline: .3rem; }
+    .row { grid-template-columns: 1fr; }
+    .row > span, .assembly-row { display: none; }
+  }
+</style>
