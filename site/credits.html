@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- (c) 2026 Tessera. All rights reserved. See NOTICE.txt. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="credits.title">Tessera · Crédits</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/tessera-favicon-32.png">
+<style>
+  :root { color-scheme: dark; --bg: #101217; --card: #171b22; --line: #2a303c; --text: #f4f6fa; --muted: #98a1b0; --accent: #f28a1f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(900px 420px at 80% -10%, rgba(167,133,245,.16), transparent 70%), radial-gradient(700px 380px at 0 0, rgba(242,138,31,.12), transparent 70%), var(--bg); color: var(--text); font: 15px/1.6 Inter, system-ui, sans-serif; }
+  header, main, footer { width: min(920px, calc(100% - 40px)); margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  a { color: inherit; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 700; text-decoration: none; }
+  .brand img { width: 38px; height: 38px; }
+  .back { padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .back:hover { border-color: var(--accent); color: var(--accent); }
+  h1 { margin: 56px 0 8px; font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -.03em; }
+  .lead { margin: 0 0 44px; color: #d3d8e2; font-size: 18px; }
+  .grid { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+  section { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  section.wide { grid-column: 1 / -1; }
+  h2 { margin: 0 0 14px; color: var(--accent); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+  p { margin: 0 0 12px; }
+  p:last-child { margin: 0; }
+  .muted { color: var(--muted); }
+  .big { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  li { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+  .authors { margin-top: 18px; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  footer { padding: 32px 0 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="assets/img/logo.png" alt=""><span>Tessera</span></a>
+  <a class="back" href="./" data-i18n="header.back">Retour</a>
+</header>
+<main>
+  <h1 data-i18n="main.credits">Crédits</h1>
+  <p class="lead" data-i18n="main.what-you-see-was">Ce que vous voyez a été construit par la communauté LDraw. Merci.</p>
+  <div class="grid">
+    <section>
+      <h2 data-i18n="main.the-model">Le modèle</h2>
+      <p class="big">Land Rover Defender</p>
+      <p class="muted"><span data-i18n="main.modelled-by">Modélisé par</span> <b id="model-authors"></b></p>
+    </section>
+    <section>
+      <h2 data-i18n="main.licences">Licences</h2>
+      <p data-i18n="main.the-ldraw-files-stay">Les fichiers LDraw restent sous leurs propres licences :</p>
+      <ul id="licences"></ul>
+      <p style="margin-top: 14px"><a href="runtime/model/ldraw/CAreadme.txt" data-i18n="main.read-the-full-terms">Lire les conditions complètes</a></p>
+    </section>
+    <section class="wide">
+      <h2 data-i18n="wide.the-parts">Les pièces</h2>
+      <p class="big"><span id="files"></span> · <span id="count"></span></p>
+      <ul class="authors" id="authors"></ul>
+    </section>
+    <section class="wide">
+      <h2 data-i18n="wide.the-models-in-the">Les modèles des images</h2>
+      <p><b data-i18n="wide.original-defender-model">Modèle Defender d’origine</b> <span class="muted">· Philippe Hurbain [Philo], LDCad, Magnus Forsberg [MagFors], Roland Melkert [roland], Santeri Piippo [arezey], Orion Pobursky [OrionP], Guy Vivan [guyvivan], Merlijn Wissink [legolijntje], Steve Bliss [sbliss], Owen Burgoyne [C3POwen], Max Martin Richter [MMR1988], Thomas Burger [grapeape], Ulrich Röder [UR] · CCAL 2.0</span></p>
+      <p><b data-i18n="wide.discovery-shuttle">Navette Discovery</b> <span class="muted">· Orion Pobursky [OrionP], Philippe Hurbain [Philo], Gerald Lasser [GeraldLasser], Magnus Forsberg [MagFors], LDCad, Vincent Messenet [Cheenzo], Johann Eisner [technicbasics], Bertrand Lequy [Berth], Yu Zhang [ishkafel] · CCAL 2.0</span></p>
+      <p><b data-i18n="wide.x-wing-starfighter">Vaisseau X-wing</b> <span class="muted">· Anthony MOUTTE, Massimo Maso [Sirio], Vincent Messenet [Cheenzo] · CC BY 4.0</span></p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>LEGO® est une marque du groupe LEGO, qui ne parraine, n’autorise ni n’approuve ce projet. LDraw™ est une marque détenue et concédée par la succession Jessiman. Land Rover et Defender sont des marques de leurs propriétaires.</p>
+  <p data-i18n="footer.2026-tessera-all-rights">© 2026 Tessera. Viewer et Studio sous licence Apache 2.0 ; reste du site, tous droits réservés.</p>
+  <p data-i18n="footer.terms-of-use-open"><a href="NOTICE.txt">Conditions d’utilisation</a> · <a href="THIRD-PARTY-NOTICES.txt">Composants libres</a> · <a href="https://www.ldraw.org">ldraw.org</a></p>
+</footer>
+<script type="module">
+  import { t, translatePage } from './assets/js/i18n.js';
+  import { CREDITS } from './assets/js/credits-data.js';
+  const $ = (id) => document.getElementById(id);
+  const chips = (list, items) => list.replaceChildren(...items.map((text) => Object.assign(document.createElement('li'), { textContent: text })));
+  translatePage();
+  $('model-authors').textContent = CREDITS.model.join(', ');
+  $('files').textContent = t('credits.files', CREDITS.files);
+  $('count').textContent = t('credits.authors', CREDITS.authors.length);
+  chips($('authors'), CREDITS.authors);
+  chips($('licences'), CREDITS.licences);
+</script>
+</body>
+</html>

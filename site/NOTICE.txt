@@ -1,0 +1,20 @@
+Tessera - website
+(c) 2026 Tessera.
+
+The Tessera viewer (runtime/viewer/) and Tessera Studio are licensed under the Apache License, Version 2.0:
+see runtime/viewer/LICENSE and runtime/viewer/NOTICE.
+
+Everything else on this website (texts, pictures, sounds, design and page scripts) is all rights reserved.
+
+Not covered by this notice: the LDraw model and parts (runtime/model/) and the third-party open-source
+components built into the viewer, which keep their own licences (see THIRD-PARTY-NOTICES.txt).
+
+----
+
+Le viewer Tessera (runtime/viewer/) et Tessera Studio sont sous licence Apache, version 2.0 : voir
+runtime/viewer/LICENSE et runtime/viewer/NOTICE.
+
+Tout le reste de ce site (textes, images, sons, habillage et scripts des pages) est réservé, tous droits.
+
+Ne sont pas couverts : le modèle et les pièces LDraw (runtime/model/) et les composants libres de tiers
+intégrés au viewer, qui gardent leurs licences (voir THIRD-PARTY-NOTICES.txt).

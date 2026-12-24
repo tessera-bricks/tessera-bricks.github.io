@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0",
+  "url": "https://tessera-bricks.github.io/",
+  "notes": "",
+  "links": {
+    "ldraw": {
+      "site": "https://library.ldraw.org/",
+      "updates_page": "https://library.ldraw.org/updates",
+      "complete_zip": ["https://library.ldraw.org/library/updates/complete.zip"],
+      "unofficial_zip": ["https://library.ldraw.org/library/unofficial/ldrawunf.zip"],
+      "release_zip": "https://library.ldraw.org/library/updates/lcad{code}.zip"
+    },
+    "rebrickable": {
+      "site": "https://rebrickable.com/downloads/",
+      "elements": "https://cdn.rebrickable.com/media/downloads/elements.csv.gz",
+      "color_mappings": "https://cdn.rebrickable.com/media/downloads/color_mappings.csv.gz",
+      "part_relationships": "https://cdn.rebrickable.com/media/downloads/part_relationships.csv.gz"
+    }
+  }
+}
