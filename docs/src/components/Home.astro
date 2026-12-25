@@ -5,6 +5,12 @@ const en = Astro.currentLocale === 'en';
 const tr = (fr: string, english: string) => (en ? english : fr);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const to = (path: string) => `${base}${en ? '/en' : ''}${path}`;
+// The documentation of each product has its own site. Production: the same domain; locally `make docs` points the two variables at
+// the dev servers of the other sites.
+const studioBase = (import.meta.env.PUBLIC_TESSERA_STUDIO_URL ?? 'https://tessera-bricks.github.io/tessera-studio/').replace(/\/?$/, '/');
+const engineBase = (import.meta.env.PUBLIC_TESSERA_ENGINE_URL ?? 'https://tessera-bricks.github.io/tessera-engine/').replace(/\/?$/, '/');
+const studioDocs = (path = '') => `${studioBase}${en ? '' : 'fr/'}${path}`;
+const engineDocs = (path = '') => `${engineBase}${en ? '' : 'fr/'}${path}`;
 const releases = 'https://github.com/tessera-bricks/tessera-studio/releases/latest';
 
 const products = [
@@ -12,17 +18,19 @@ const products = [
     id: 'studio', icon: `${base}/icons/tessera-studio.png`, name: 'Studio',
     motto: tr('Construire · Éditer · Documenter', 'Build · Edit · Document'),
     text: tr('L’éditeur LDraw complet : pièces, étapes, animation, notice de montage.', 'The complete LDraw editor: parts, steps, animation, building instructions.'),
-    points: [tr('macOS, Windows, Linux', 'macOS, Windows, Linux'), tr('Aussi dans le navigateur', 'Also in the browser'), tr('Notice PDF et export', 'PDF instructions and export')],
+    points: [tr('macOS, Windows, Linux', 'macOS, Windows, Linux'), tr('Aussi dans le navigateur (bientôt)', 'Also in the browser (soon)'), tr('Notice PDF et export', 'PDF instructions and export')],
+    kind: { label: tr('Application', 'Application'), hint: tr('à installer · desktop et web', 'to install · desktop and web'), icon: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>' },
     primary: { text: tr('Télécharger', 'Download'), href: releases, download: true },
-    secondary: { text: tr('Essayer en ligne', 'Try it online'), href: to('/reference/studio-web/') },
+    secondary: { text: tr('Documentation', 'Documentation'), href: studioDocs() },
   },
   {
     id: 'viewer', icon: `${base}/icons/tessera-viewer.svg`, name: 'Viewer',
     motto: tr('Intégrer · Animer · Partager', 'Embed · Animate · Share'),
     text: tr('Un viewer 3D pour votre site, piloté par une API JavaScript.', 'A 3D viewer for your site, driven by a JavaScript API.'),
     points: [tr('Une balise <tessera-viewer>', 'One <tessera-viewer> tag'), tr('Caméras, décors, animation', 'Cameras, settings, animation'), tr('Wasm, sans dépendance', 'Wasm, no dependency')],
-    primary: { text: tr('Voir la démo', 'See the demo'), href: to('/demarrer/experience/') },
-    secondary: { text: tr('Documentation API', 'API documentation'), href: to('/api/integration/') },
+    kind: { label: tr('Intégration web', 'Web integration'), hint: tr('pour vos pages et applications', 'for your pages and apps'), icon: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>' },
+    primary: { text: tr('Voir la démo', 'See the demo'), href: `${engineBase}viewer/demo/` },
+    secondary: { text: tr('Documentation', 'Documentation'), href: engineDocs('viewer-api/') },
   },
 ];
 const stages = [
@@ -31,10 +39,10 @@ const stages = [
   { id: 'marecage', name: tr('Marécage', 'Swamp') },
 ];
 const quick = [
-  { text: tr('Démarrer', 'Getting started'), href: to('/demarrer/presentation/'), icon: '▶' },
-  { text: tr('Logiciel', 'Software'), href: to('/logiciel/viewer/navigation/'), icon: '▣' },
-  { text: tr('API JavaScript', 'JavaScript API'), href: to('/api/integration/'), icon: '{}' },
-  { text: tr('Référence', 'Reference'), href: to('/reference/raccourcis/'), icon: '☰' },
+  { text: tr('Démarrer', 'Getting started'), href: studioDocs('getting-started/quick-start/'), icon: '▶' },
+  { text: tr('Logiciel', 'Software'), href: studioDocs(), icon: '▣' },
+  { text: tr('API JavaScript', 'JavaScript API'), href: engineDocs('viewer-api/'), icon: '{}' },
+  { text: tr('Référence', 'Reference'), href: studioDocs('reference/shortcuts/'), icon: '☰' },
 ];
 ---
 <div class="home not-content">
@@ -49,7 +57,7 @@ const quick = [
       <p class="title">{tr('Modèles en briques,', 'Brick models,')}<br /><em>{tr('du fichier à l’animation.', 'from file to animation.')}</em></p>
       <p>{tr('Lire, éditer et mettre en scène vos modèles LDraw : un studio pour construire, un viewer pour intégrer.', 'Read, edit and stage your LDraw models: a studio to build, a viewer to embed.')}</p>
       <div class="actions">
-        <a class="btn primary" href={to('/demarrer/presentation/')}>{tr('Démarrer', 'Get started')} →</a>
+        <a class="btn primary" href={studioDocs('getting-started/quick-start/')}>{tr('Démarrer', 'Get started')} →</a>
         <a class="btn" href={releases}>↓ {tr('Télécharger', 'Download')}</a>
       </div>
     </div>
@@ -80,6 +88,10 @@ const quick = [
     <section class="products">
       {products.map((p) => (
         <article class={`product ${p.id}`}>
+          <div class="kind" title={p.kind.hint}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.kind.icon} />
+            <b>{p.kind.label}</b><span>{p.kind.hint}</span>
+          </div>
           <header>
             <img src={p.icon} alt="" width="56" height="56" />
             <div><h2>Tessera <em>{p.name}</em></h2><span>{p.motto}</span></div>
@@ -314,6 +326,12 @@ const quick = [
   .product { --acc: var(--sl-color-accent); position: relative; display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border: 1px solid var(--sl-color-gray-5); border-radius: 1rem;
     background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 16%, var(--sl-color-gray-6)), var(--sl-color-gray-6) 55%); }
   .product.viewer { --acc: var(--viewer); }
+  /* the nature of the product: an application to install, or a component to embed */
+  .kind { position: absolute; top: 1.1rem; right: 1.1rem; display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .7rem; border-radius: 99px; font-size: var(--sl-text-xs);
+    color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); }
+  .kind b { font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+  .kind span { color: var(--sl-color-gray-2); }
+  @media (max-width: 70rem) { .kind span { display: none; } }
   .product header { display: flex; gap: 1rem; align-items: center; }
   .product img { border-radius: 22%; }
   .product h2 { margin: 0; font-size: 1.35rem; border: 0; padding: 0; color: var(--sl-color-white); }
