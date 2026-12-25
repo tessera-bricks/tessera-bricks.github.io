@@ -2,7 +2,7 @@
 PORT ?= 8766
 
 .DEFAULT_GOAL := help
-.PHONY: help install build build-fast serve docs-dev import-docs update-runtime update-viewer update-studio clean
+.PHONY: help install build build-fast serve docs-dev  update-runtime update-viewer update-studio clean
 
 help: ## List the commands
 	@if [ -t 1 ] && [ -z "$$NO_COLOR" ]; then \
@@ -33,9 +33,6 @@ build-fast: ## Assemble dist/ without rebuilding the docs
 	./scripts/build.sh --no-docs
 
 ##@ Content
-import-docs: ## Import the developer docs of the three repos (commit afterwards)
-	python3 docs/tools/import-dev-docs.py
-
 update-runtime: ## Rebuild the viewer (engine) and the web Studio (studio) into runtime/ (needs the full Tessera folder)
 	./scripts/update-runtime.sh all
 
