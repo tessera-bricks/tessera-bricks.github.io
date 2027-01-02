@@ -64,6 +64,7 @@ export const FR = {
  "Size of the relief": "Taille des reliefs",
  "Sharp slabs": "Plaques vives",
  "Ambient light of the setting": "Lumière d'ambiance du décor",
+ "Ambient light of the stage": "Lumière d'ambiance du décor",
  "Ambient light on the model": "Lumière ambiante sur le modèle",
  "Amber spotlights: intensity": "Projecteurs ambrés : intensité",
  "Ground: own light (mood)": "Sol : lumière propre (ambiance)",
